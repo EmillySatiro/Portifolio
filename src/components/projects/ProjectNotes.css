@@ -73,7 +73,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'Space Mono', ui-monospace, monospace;
+  font-family: var(--font-body);
   font-size: var(--text-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -93,10 +93,12 @@
 .note__name {
   position: relative;
   margin-top: var(--space-3);
-  font-family: 'Caveat', 'Segoe Print', cursive;
-  font-size: 1.9rem;
-  font-weight: 600;
+  font-family: 'Archivo', var(--font-display);
+  font-stretch: 125%;
+  font-size: 1.05rem;
+  font-weight: 900;
   line-height: 30px;
+  text-transform: uppercase;
 }
 
 .note__topic {
@@ -118,7 +120,7 @@
   gap: 6px;
   margin-top: auto;
   padding-top: var(--space-3);
-  font-family: 'Space Mono', ui-monospace, monospace;
+  font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
@@ -137,8 +139,8 @@
   }
 
   .note__name {
-    font-size: 1.45rem;
-    line-height: 26px;
+    font-size: 0.9rem;
+    line-height: 1.35;
   }
 
   .note__topic {
