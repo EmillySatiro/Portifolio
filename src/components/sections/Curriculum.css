@@ -445,7 +445,7 @@
 .cv-step__fill {
   background: linear-gradient(90deg, #414575, #7b3fc4);
   transform-origin: left;
-  animation: cv-bar 7s linear forwards;
+  animation: cv-bar 13s linear forwards; /* textos maiores: tempo para ler */
 }
 
 .cv-step:focus-visible {

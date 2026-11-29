@@ -151,62 +151,62 @@ export const technologies = [
   { name: 'Locust', logos: ['locust'], categories: ['tools'], description: 'Testes de carga para medir o desempenho de sistemas.' },
 ]
 
-// Experiências (resumos tirados do currículo em PDF). A descrição aparece ao passar o mouse.
+// Experiências (resumos tirados do currículo em PDF).
 export const experiences = [
   {
     title: 'Gerente de Projeto',
     company: 'IAtrain',
     period: 'out. 2026 — atual',
-    description: 'Gerenciamento de projetos na IAtrain.',
+    description: 'Na IAtrain, depois do estágio em front-end, passei a gerenciar projetos: acompanho o planejamento e as entregas, faço a ponte entre as demandas e a equipe de desenvolvimento e uso a vivência técnica com React, TypeScript e Figma para alinhar o que é pedido com o que é construído.',
   },
   {
     title: 'Desenvolvedora Front-end',
     company: 'IAtrain · Estágio Remoto',
     period: 'mar. 2026 — jun. 2026',
     description:
-      'Desenvolvimento e manutenção de interfaces web com React, TypeScript e Tailwind CSS, componentes reutilizáveis, telas responsivas e protótipos no Figma.',
+      'Desenvolvimento e manutenção de interfaces web com React, TypeScript e Tailwind CSS, com foco em responsividade, organização visual e experiência do usuário. Criei componentes reutilizáveis, validei protótipos no Figma e transformei propostas visuais em funcionalidades. Também participei da correção de problemas de interface e do versionamento em equipe com Git.',
   },
   {
     title: 'Coautora & Dev Full Stack',
     company: 'Sistema PREMAUT (UFPI)',
     period: 'mar. 2026 — jun. 2026',
     description:
-      'Liderança do desenvolvimento da plataforma de gestão do Projeto PREMAUT (produto patenteado): front-end em React e TypeScript, API com FastAPI, PostgreSQL e Docker, do levantamento de requisitos à implantação.',
+      'Liderei o desenvolvimento da plataforma de gestão do Projeto PREMAUT, um produto patenteado do qual sou coautora, do levantamento de requisitos à implantação em servidor. Fiz o front-end em React e TypeScript, participei da API REST em FastAPI e estruturei o banco PostgreSQL com Docker. A plataforma cuida de usuários, participantes, relatórios, publicações, eventos e documentos, e eu fui a ponte entre o cliente e a equipe.',
   },
   {
     title: 'UI/UX Designer',
     company: 'Projeto SINFO 2026 (UFPI)',
     period: 'mar. 2026 — jun. 2026',
     description:
-      'Design de interface do site oficial do Simpósio de Sistemas de Informação da UFPI: wireframes, layouts e protótipos de alta fidelidade no Figma.',
+      'Criei o design do site oficial do Simpósio de Sistemas de Informação da UFPI, a partir da identidade temática do evento. Fiz wireframes, layouts e protótipos de alta fidelidade no Figma, organizando programação, palestras, minicursos, inscrições e trabalhos, e defini componentes, tipografia e cores para uma interface responsiva entregue à equipe de implementação.',
   },
   {
     title: 'Diretora de Marketing & Front-end',
     company: 'Juá Soluções em Tecnologia',
     period: 'mai. 2025 — atual',
     description:
-      'Liderança de marketing e comunicação da empresa júnior, com identidade visual e conteúdos no Figma e Canva, além de interfaces e desenvolvimento front-end com React e TypeScript.',
+      'Lidero o marketing e a comunicação da empresa júnior: planejamento de campanhas, calendário editorial, materiais gráficos e identidade visual no Figma e no Canva. Também crio interfaces e protótipos para os projetos digitais, participo do desenvolvimento front-end com React e TypeScript e apoio o levantamento de requisitos e a apresentação das soluções aos clientes.',
   },
   {
     title: 'UI/UX Designer',
     company: 'Site Institucional Juá',
     period: 'mar. 2025 — ago. 2025',
     description:
-      'Interface do site institucional, da arquitetura de informação e fluxos de navegação aos wireframes e protótipos de alta fidelidade no Figma.',
+      'Projetei a interface do site institucional da Juá, do levantamento de requisitos ao protótipo final. Estruturei a arquitetura de informação e os fluxos de navegação, criei wireframes e protótipos de alta fidelidade no Figma com a identidade visual da empresa e acompanhei a equipe de desenvolvimento para que o site saísse fiel ao protótipo.',
   },
   {
     title: 'Diretora de Ensino',
     company: 'Liga Acadêmica de SI (LADS)',
     period: 'abr. 2025 — mai. 2026',
     description:
-      'Coordenação das atividades de ensino da liga: palestras, minicursos, oficinas e encontros voltados ao desenvolvimento técnico dos membros.',
+      'Coordenei as atividades de ensino e capacitação da liga acadêmica: organizei palestras, minicursos, oficinas e encontros para o desenvolvimento técnico dos membros. Defini temas, cronogramas e formatos conforme as necessidades da equipe e articulei membros, palestrantes e colaboradores para tirar as ações do papel.',
   },
   {
     title: 'Desenvolvedora Full Stack',
     company: 'Projeto Patocast (UFPI)',
     period: 'jun. 2024',
     description:
-      'Aplicação web de gestão financeira pessoal com Node.js, Express e Chart.js no front-end e API em Flask com PostgreSQL, tudo em Docker.',
+      'Aplicação web de gestão financeira pessoal, com controle de usuários, transações, metas e relatórios. A interface usa Node.js, Express e Nunjucks, com gráficos em Chart.js e relatórios em PDF gerados com Playwright. A API RESTful em Flask cuida da autenticação e das regras de negócio, com banco PostgreSQL modelado por mim e o ambiente todo em Docker.',
   },
 ]
 
