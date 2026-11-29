@@ -1,0 +1,565 @@
+/*
+  Pastas de arquivo empilhadas. Cada pasta tem:
+  - fundo (--back) com a aba do nome por cima;
+  - o que fica preso nela (fotos recortadas, bilhete com clipe, prendedor) saindo pelo topo;
+  - a frente (--front), que esconde a parte de baixo das fotos e guarda o conteúdo ao abrir.
+  A pasta de baixo cobre o pé da de cima (margem negativa --under), como numa gaveta.
+*/
+.folders {
+  --tab-h: 46px;
+  --peek: 150px;
+  --under: 60px;
+  --r: 20px;
+  --f-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-hand: 'Caveat', 'Segoe Print', cursive;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: calc(var(--tab-h) + var(--space-6)) var(--gutter) calc(var(--under) + var(--space-7));
+}
+
+.folder {
+  position: relative;
+  margin-bottom: calc(var(--under) * -1);
+  color: #24232d;
+  scroll-margin-top: calc(var(--tab-h) + var(--space-5));
+  transition: translate 0.5s var(--ease-out), filter 0.5s ease;
+  filter: drop-shadow(0 -10px 18px rgba(30, 28, 40, 0.07));
+}
+
+.folder:last-child {
+  margin-bottom: 0;
+}
+
+.folder.is-open {
+  translate: 0 -8px;
+  filter: drop-shadow(0 -14px 28px rgba(30, 28, 40, 0.16));
+}
+
+/* ---------- Fundo e aba ---------- */
+.folder__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 var(--r) var(--r) var(--r);
+  background: var(--back);
+}
+
+.folder--right .folder__back {
+  border-radius: var(--r) 0 var(--r) var(--r);
+}
+
+.folder__tab {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--tab-h) * -1 + 1px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(44%, 520px);
+  height: var(--tab-h);
+  padding: 0 var(--space-5);
+  border-radius: 16px 16px 0 0;
+  background: var(--back);
+  font-family: var(--f-mono);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #24232d;
+  cursor: pointer;
+}
+
+/* Rampa inclinada saindo da aba, como nas pastas de papel */
+.folder__tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(100% - 1px);
+  width: 34px;
+  height: 100%;
+  background: inherit;
+  clip-path: polygon(0 0, 18% 0, 100% 100%, 0 100%);
+}
+
+.folder--right .folder__tab {
+  right: 0;
+  left: auto;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.folder--right .folder__tab::after {
+  right: calc(100% - 1px);
+  left: auto;
+  clip-path: polygon(82% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.folder__num {
+  opacity: 0.55;
+}
+
+.folder__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder__tab:focus-visible {
+  outline: 2px solid #24232d;
+  outline-offset: -6px;
+}
+
+/* ---------- O que fica preso na pasta ---------- */
+.folder__peek {
+  position: relative;
+  z-index: 1;
+  height: var(--peek);
+  cursor: pointer;
+}
+
+.polaroid {
+  position: absolute;
+  display: block;
+  padding: 8px 8px 30px;
+  background: #fbfaf6;
+  box-shadow: 0 14px 22px -12px rgba(20, 18, 30, 0.45), 0 1px 2px rgba(20, 18, 30, 0.15);
+  transition: translate 0.55s var(--ease-out), rotate 0.55s var(--ease-out);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: top;
+  background: #e9e6df;
+}
+
+/* Fita adesiva segurando a foto */
+.polaroid::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  margin-left: -32px;
+  rotate: -4deg;
+  background: rgba(255, 250, 225, 0.62);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.folder__photo {
+  top: -54px;
+  width: clamp(170px, 19vw, 250px);
+}
+
+.folder--left .folder__photo--0 { left: 56%; rotate: 4deg; }
+.folder--left .folder__photo--1 { left: 74%; top: -30px; rotate: -5deg; }
+.folder--right .folder__photo--0 { left: 9%; rotate: -4deg; }
+.folder--right .folder__photo--1 { left: 26%; top: -30px; rotate: 5deg; }
+
+.folder__peek:hover .folder__photo,
+.folder.is-open .folder__photo {
+  translate: 0 -14px;
+}
+
+.folder__peek:hover .folder__photo--0,
+.folder.is-open .folder__photo--0 {
+  rotate: 0deg;
+}
+
+/* Bilhete com o resumo, preso com clipe */
+.folder__note {
+  position: absolute;
+  top: -18px;
+  width: clamp(220px, 24vw, 320px);
+  height: 150px;
+  padding: 22px 22px 0;
+  overflow: hidden;
+  background: #fbfaf6 repeating-linear-gradient(transparent 0 27px, rgba(80, 90, 140, 0.16) 27px 28px);
+  background-position: 0 14px;
+  box-shadow: 0 10px 18px -12px rgba(20, 18, 30, 0.4);
+  font-family: var(--f-hand);
+  font-size: 1.35rem;
+  line-height: 28px;
+  color: #2c2d4a;
+  rotate: -2deg;
+  transition: translate 0.55s var(--ease-out);
+}
+
+.folder--left .folder__note { left: 56%; }
+.folder--right .folder__note { left: 12%; rotate: 2deg; }
+
+.folder__peek:hover .folder__note {
+  translate: 0 -8px;
+}
+
+.paperclip {
+  position: absolute;
+  top: -14px;
+  left: 30px;
+  width: 16px;
+  color: #a7a9b4;
+}
+
+.binder {
+  position: absolute;
+  z-index: 3;
+  top: -40px;
+  right: 3%;
+  width: 46px;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.25));
+}
+
+/* ---------- Frente da pasta ---------- */
+.folder__front {
+  position: relative;
+  z-index: 2;
+  padding-bottom: var(--under);
+  border-radius: var(--r) var(--r) var(--r) var(--r);
+  background: var(--front);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+/* Assunto e convite para abrir, logo abaixo da aba (do mesmo lado dela) */
+.folder__info {
+  position: absolute;
+  top: 16px;
+  left: var(--space-5);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  max-width: 46%;
+  font-family: var(--f-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folder--right .folder__info {
+  right: var(--space-5);
+  left: auto;
+  justify-items: end;
+  text-align: right;
+}
+
+.folder__meta {
+  opacity: 0.7;
+}
+
+.folder__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.folder__plus {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #24232d;
+  color: #fff;
+  font-size: 15px;
+  transition: rotate 0.4s var(--ease-out);
+}
+
+.folder.is-open .folder__plus {
+  rotate: 45deg;
+}
+
+/* Conteúdo: abre de 0 até a altura natural */
+.folder__body {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.folder.is-open .folder__body {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.7s var(--ease-out);
+}
+
+.folder.is-closing .folder__body {
+  transition: grid-template-rows 0.55s var(--ease-out);
+}
+
+.folder__inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--space-5) var(--space-5) 0;
+}
+
+.folder__inner > * {
+  margin-bottom: var(--space-6);
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.5s ease 0.15s, translate 0.7s var(--ease-out) 0.1s;
+}
+
+.folder.is-open .folder__inner > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* A página de revista dentro da pasta */
+.folder .spread-wrap {
+  scroll-snap-align: none;
+}
+
+.folder .spread {
+  height: min(calc(100svh - var(--topbar-h) - 250px), 56vw);
+  min-height: 480px;
+  border-radius: 14px;
+  box-shadow: 0 24px 40px -30px rgba(20, 18, 30, 0.5);
+}
+
+/* ---------- Folha em texto ---------- */
+.sheet {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 4cqw, 64px);
+  padding: clamp(24px, 4.5cqw, 64px);
+  border-radius: 14px;
+  background: #fdfcf9;
+  box-shadow: 0 24px 40px -30px rgba(20, 18, 30, 0.45);
+}
+
+.sheet__main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.sheet__meta,
+.sheet__label {
+  font-family: var(--f-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6a6977;
+}
+
+.sheet__title {
+  font-family: 'Archivo', var(--font-body);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: min(5.4cqw, calc(46cqw / var(--chars)));
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink-accent);
+}
+
+.sheet__pitch {
+  max-width: 30ch;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.6cqw, 2rem);
+  line-height: 1.2;
+  color: #2b2a36;
+}
+
+.sheet__photo {
+  position: relative;
+  width: min(100%, 380px);
+  margin-top: var(--space-4);
+  rotate: -2.5deg;
+  cursor: zoom-in;
+}
+
+.sheet__photo:hover {
+  rotate: 0deg;
+  translate: 0 -4px;
+}
+
+.sheet__stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-block: 1px dashed rgba(36, 35, 45, 0.25);
+}
+
+.sheet__stat strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6cqw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink-accent);
+}
+
+.sheet__stat span {
+  font-family: var(--f-hand);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.sheet__side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.sheet__did {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: did;
+}
+
+.sheet__did li {
+  counter-increment: did;
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed rgba(36, 35, 45, 0.22);
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+
+.sheet__did li::before {
+  content: counter(did, decimal-leading-zero);
+  font-family: var(--f-mono);
+  font-size: var(--text-xs);
+  line-height: 2;
+  color: var(--ink-accent);
+}
+
+.sheet__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet__stack li {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #f1efe9;
+}
+
+.sheet__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.sheet__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 42px;
+  padding: 0 var(--space-5);
+  border: 1.5px solid #24232d;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sheet__link:hover {
+  background: #24232d;
+  color: #fff;
+}
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 760px) {
+  .folders {
+    --tab-h: 40px;
+    --peek: 128px;
+    --under: 44px;
+    --r: 16px;
+    padding-inline: var(--space-3);
+  }
+
+  .folder__tab {
+    width: 78%;
+    padding: 0 var(--space-4);
+  }
+
+  .folder__photo {
+    top: -40px;
+    width: 140px;
+    padding: 6px 6px 20px;
+  }
+
+  .folder__photo--1,
+  .binder {
+    display: none;
+  }
+
+  .folder--left .folder__photo--0 { left: auto; right: 4%; }
+  .folder--right .folder__photo--0 { left: 4%; }
+
+  .folder__note {
+    width: 200px;
+    height: 120px;
+    font-size: 1.15rem;
+    line-height: 24px;
+  }
+
+  .folder--left .folder__note { left: auto; right: 4%; }
+  .folder--right .folder__note { left: 4%; right: auto; }
+
+  .folder__note { width: 46%; }
+
+  .folder__info {
+    left: var(--space-4);
+    max-width: 50%;
+  }
+
+  .folder__meta {
+    display: none;
+  }
+
+  .folder--right .folder__info {
+    right: var(--space-4);
+  }
+
+  .folder__inner {
+    padding: 0 var(--space-2);
+  }
+
+  .sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet__title {
+    font-size: min(11cqw, calc(88cqw / var(--chars)));
+  }
+
+  .sheet__pitch {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .folder .spread {
+    height: auto;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder,
+  .folder__body,
+  .folder__inner > *,
+  .polaroid,
+  .folder__note {
+    transition: none !important;
+  }
+}

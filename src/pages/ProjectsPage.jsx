@@ -4,8 +4,8 @@ import DesignViewer from '../components/design/DesignViewer'
 import PageHero from '../components/layout/PageHero'
 import { usePageTheme } from '../hooks/usePageTheme'
 import { tint } from '../utils/color'
-import ProjectArchive from '../components/projects/ProjectArchive'
-import ProjectPair from '../components/projects/ProjectPair'
+import ProjectFolders from '../components/projects/ProjectFolders'
+import ProjectNotes from '../components/projects/ProjectNotes'
 import Icon from '../components/ui/Icon'
 import { archive, featuredProject, githubProfile, projectCategories, projects } from '../data/projects'
 import './ProjectsPage.css'
@@ -43,26 +43,43 @@ const toSpread = (project) => ({
   category: project.category,
 })
 
-// Ganham página inteira com imagem só os projetos até o Patocast; os outros vão em duplas, sem imagem
-const WITH_IMAGE = ['Patocast']
+// Abrem como página de revista só os projetos com imagens boas; os outros abrem como folha em texto
+const WITH_SPREAD = ['Patocast']
 
-// Projetos como páginas de revista (mesmo modelo do Designer): uma por tela, cada uma com sua cor.
+// Cada projeto vira uma pasta: nome na aba, fotos recortadas (quem tem imagem) ou bilhete com o resumo
+const premautFolder = {
+  key: 'premaut',
+  name: featuredProject.name,
+  color: '#1f4f56',
+  meta: `Web & Full Stack · 2026 · ${featuredProject.badges.join(' · ')}`,
+  images: featuredProject.images.map((img) => img.src),
+  spread: featured,
+  category: 'web',
+}
+
+const toFolder = (project) => ({
+  key: project.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-'),
+  name: project.name,
+  color: project.color,
+  meta: metaOf(project),
+  images: project.image ? [project.image] : [],
+  pitch: project.image ? null : project.pitch,
+  spread: WITH_SPREAD.includes(project.name) ? toSpread(project) : null,
+  project,
+  category: project.category,
+})
+
 export default function ProjectsPage() {
   usePageTheme('light')
   const [active, setActive] = useState(ALL)
   const [viewer, setViewer] = useState(null)
-  const inFilter = (p) => active === ALL || p.category === active
-  const spreads = [featured, ...projects.filter((p) => WITH_IMAGE.includes(p.name)).map(toSpread)].filter(inFilter)
-  const rest = projects.filter((p) => !WITH_IMAGE.includes(p.name)).filter(inFilter)
-  // Duplas: dois projetos por página
-  const pairs = []
-  for (let i = 0; i < rest.length; i += 2) pairs.push(rest.slice(i, i + 2))
+  const folders = [premautFolder, ...projects.map(toFolder)].filter((f) => active === ALL || f.category === active)
   const filters = [{ id: ALL, name: 'Todos' }, ...projectCategories]
 
   return (
     <main className="projects-page">
       <PageHero title="Projetos" word="Projetos">
-        <p className="pj-lead">Sistemas web, sistemas distribuídos, mobile e inteligência artificial.</p>
+        <p className="pj-lead">Sistemas web, sistemas distribuídos, mobile e inteligência artificial. Clique numa pasta para abrir.</p>
       </PageHero>
 
       <div className="pj-filters" role="group" aria-label="Filtrar projetos por área">
@@ -79,26 +96,9 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      <section className="pj-board" key={active}>
-        {spreads.map((project, i) => (
-          <DesignSpread
-            key={project.id}
-            project={project}
-            index={i}
-            onOpen={(startAt) => setViewer({ ...project, startAt })}
-          />
-        ))}
-        {pairs.map((pair, i) => (
-          <ProjectPair
-            key={pair[0].name}
-            items={pair}
-            firstPage={(spreads.length + i) * 2 + 1}
-            metaOf={metaOf}
-          />
-        ))}
-      </section>
+      <ProjectFolders key={active} folders={folders} onOpen={setViewer} />
 
-      {/* ---------- Arquivo ---------- */}
+      {/* ---------- Arquivo: bloquinhos de nota ---------- */}
       <section className="section pj-archive">
         <div className="container">
           <header className="section-head pj-archive__head">
@@ -107,7 +107,7 @@ export default function ProjectsPage() {
               <Icon name="github" /> Ver tudo no GitHub
             </a>
           </header>
-          <ProjectArchive items={archive} />
+          <ProjectNotes items={archive} />
         </div>
       </section>
 
