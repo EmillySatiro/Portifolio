@@ -15,17 +15,17 @@ const Bat = ({ className, color = 'currentColor' }) => (
   </svg>
 )
 
+// "out. 2026 — atual" vira "desde out. 2026"; os demais ficam como estão
+const formatPeriod = (period) => period.replace(/^(.+?)\s*—\s*atual$/i, 'desde $1')
+
 // Conteúdo de um cartão (o que entra e o que sai deslizando usam o mesmo)
-function CardBody({ item, index, total }) {
+function CardBody({ item }) {
   return (
     <>
       <header className="cv-card__top">
         <Bat className="cv-card__seal" color="#414575" />
-        <span className="cv-card__count">
-          {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </span>
+        <span className="cv-card__period">{formatPeriod(item.period)}</span>
       </header>
-      <p className="cv-card__period">{item.period}</p>
       <h3 className="cv-card__role">{item.title}</h3>
       <p className="cv-card__company">{item.company}</p>
       <p className="cv-card__desc">{item.description}</p>
@@ -49,7 +49,9 @@ export default function Curriculum() {
   const [current, setCurrent] = useState(0)
   const [visible, setVisible] = useState(false)
   const [leaving, setLeaving] = useState(null) // cartão que está saindo deslizando
-  const go = (i) => {
+  const [touched, setTouched] = useState(false) // já clicou alguma vez: a mãozinha some
+  const go = (i, byUser = true) => {
+    if (byUser) setTouched(true)
     if (i === current) return
     setLeaving(current)
     setCurrent(i)
@@ -120,7 +122,7 @@ export default function Curriculum() {
               aria-hidden="true"
               onAnimationEnd={(e) => e.target === e.currentTarget && setLeaving(null)}
             >
-              <CardBody item={experiences[leaving]} index={leaving} total={total} />
+              <CardBody item={experiences[leaving]} />
             </article>
           )}
           <article
@@ -142,26 +144,24 @@ export default function Curriculum() {
                   aria-current={i === current ? 'true' : undefined}
                   onClick={() => go(i)}
                 >
-                  {i === current && <span className="cv-step__fill" onAnimationEnd={() => go(next)} />}
+                  {i === current && <span className="cv-step__fill" onAnimationEnd={() => go(next, false)} />}
                 </button>
               ))}
             </nav>
 
-            <CardBody item={item} index={current} total={total} />
-
-            {/* Aviso de que o cartão é clicável (o botão é o mesmo atalho para teclado) */}
-            <button type="button" className="cv-card__tap" onClick={() => go(next)}>
-              <span className="cv-card__hand" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4 14.6a1.5 1.5 0 0 1 2.4-1.8L9 15" />
-                </svg>
-              </span>
-              Clique no cartão para passar
-              <span className="cv-card__upnext">
-                Próxima: <strong>{experiences[next].title}</strong>
-              </span>
-            </button>
+            <CardBody item={item} />
           </article>
+
+          {/* Mãozinha animada tocando o cartão: avisa que é para clicar. Some depois do primeiro clique */}
+          {!touched && (
+            <span className="cv-hint" aria-hidden="true">
+              <span className="cv-hint__ring" />
+              <svg className="cv-hint__hand" viewBox="0 0 24 24">
+                <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4 14.6a1.5 1.5 0 0 1 2.4-1.8L9 15" />
+              </svg>
+              <span className="cv-hint__label">clique</span>
+            </span>
+          )}
         </div>
 
         {/* Tecnologias como ícones de app, em duas faixas que deslizam em sentidos opostos */}
