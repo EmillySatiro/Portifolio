@@ -57,17 +57,21 @@ const premautFolder = {
   category: 'web',
 }
 
-const toFolder = (project) => ({
-  key: project.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-'),
-  name: project.name,
-  color: project.color,
-  meta: metaOf(project),
-  images: project.image ? [project.image] : [],
-  pitch: project.image ? null : project.pitch,
-  spread: WITH_SPREAD.includes(project.name) ? toSpread(project) : null,
-  project,
-  category: project.category,
-})
+// Só quem abre como revista mostra imagem; os outros ficam sem imagem (bilhete fechado, folha em texto aberta)
+const toFolder = (project) => {
+  const spread = WITH_SPREAD.includes(project.name)
+  return {
+    key: project.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-'),
+    name: project.name,
+    color: project.color,
+    meta: metaOf(project),
+    images: spread ? [project.image] : [],
+    pitch: spread ? null : project.pitch,
+    spread: spread ? toSpread(project) : null,
+    project: spread ? project : { ...project, image: null },
+    category: project.category,
+  }
+}
 
 export default function ProjectsPage() {
   usePageTheme('light')
