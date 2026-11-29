@@ -151,9 +151,6 @@ export default function Contact() {
                       </span>
                     ))}
                   </p>
-                  <p className="ct-id__sub">
-                    ID <i /> card
-                  </p>
                   <img
                     className="ct-id__photo"
                     src="/images/contact-id.webp"

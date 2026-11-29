@@ -109,24 +109,6 @@
   translate: 0 calc(var(--r) * 0.06cqw / 1deg);
 }
 
-.ct-id__sub {
-  grid-column: 2;
-  grid-row: 3;
-  display: flex;
-  align-items: center;
-  gap: 1.2cqw;
-  margin: 0.8cqw 0 0;
-  font-size: max(2.2cqw, 9px);
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.ct-id__sub i {
-  width: 11cqw;
-  height: 1.5px;
-  background: currentColor;
-}
-
 .ct-id__photo {
   grid-column: 1;
   grid-row: 2 / span 3;
