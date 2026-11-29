@@ -8,7 +8,6 @@
   --lilac-deep: #9a78d8;
   --stamp: #3d6fc4;
   --grid-red: #e2505e;
-  --typewriter: 'Courier New', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   overflow-x: clip;
 }
 
@@ -174,22 +173,12 @@
   font-size: 0.6em;
 }
 
-.ct-id__warn {
-  grid-column: 2;
-  grid-row: 5;
-  margin: 0;
-  font-size: max(2.2cqw, 9px);
-  font-weight: 800;
-  color: #e0262f;
-}
-
 .ct-id__sign {
   grid-column: 1;
   grid-row: 5;
   align-self: end;
-  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-family: var(--font-display);
   font-size: 5cqw;
-  font-style: italic;
   line-height: 1;
   rotate: -8deg;
   translate: 0 1cqw;
@@ -204,15 +193,10 @@
   font-weight: 800;
 }
 
-.ct-id__warn {
-  margin-bottom: 4cqw;
-}
-
 /* Verso: papel quadriculado com estrelas, os adesivos da arte e um bilhete com os canais */
 .ct-id__back {
   display: grid;
-  grid-template-columns: 30cqw minmax(0, 1fr);
-  align-items: center;
+  place-items: center;
   gap: 3cqw;
   padding: 4cqw 5cqw;
   background-image:
@@ -228,56 +212,16 @@
   cursor: pointer;
 }
 
-.ct-back__art {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-
-.ct-back__art img {
-  width: 26cqw;
-  height: auto;
-  margin: -2.4cqw 0;
-  filter: drop-shadow(0 0.6cqw 0.6cqw rgba(20, 20, 40, 0.25));
-}
-
-.ct-back__art img:nth-child(1) {
-  rotate: -9deg;
-  translate: -3cqw 0;
-}
-
-.ct-back__art img:nth-child(2) {
-  rotate: 7deg;
-  translate: 4cqw 0;
-}
-
-.ct-back__art img:nth-child(3) {
-  rotate: -4deg;
-  translate: -2cqw 0;
-  image-rendering: pixelated;
-}
-
-.ct-back__sign {
-  margin-top: 3.4cqw;
-  font-family: 'Brush Script MT', 'Segoe Script', cursive;
-  font-style: italic;
-  font-size: 3.4cqw;
-  color: var(--ink-c);
-  rotate: -6deg;
-}
-
 /* Bilhete de papel preso por fita */
 .ct-back__note {
   position: relative;
   z-index: 1;
-  padding: 3.6cqw 3cqw 2.6cqw;
-  rotate: 1.5deg;
+  width: min(100%, 64cqw);
+  padding: 4cqw 3.6cqw 3cqw;
+  rotate: -1.5deg;
   background: var(--paper);
   color: var(--stamp);
-  font-family: var(--typewriter);
+  font-family: var(--font-body);
   box-shadow: 0 1.4cqw 2.4cqw -1.4cqw rgba(20, 20, 40, 0.4);
   cursor: auto;
 }
@@ -299,7 +243,6 @@
   font-family: 'Archivo', var(--font-display);
   font-stretch: 125%;
   font-weight: 900;
-  font-style: italic;
   font-size: max(4.4cqw, 1.1rem);
   line-height: 1;
   text-transform: uppercase;
@@ -425,7 +368,7 @@
 
 .ct-post__label,
 .ct-post__field label {
-  font-family: var(--typewriter);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 700;
   color: #4a4d72;
@@ -440,7 +383,7 @@
   background: repeating-linear-gradient(transparent 0 31px, rgba(35, 38, 77, 0.28) 31px 32px);
   background-attachment: local;
   color: var(--ink-c);
-  font-family: var(--typewriter);
+  font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 32px;
   resize: vertical;
@@ -459,7 +402,7 @@
   border-bottom: 1.5px solid rgba(35, 38, 77, 0.55);
   background: transparent;
   color: var(--ink-c);
-  font-family: var(--typewriter);
+  font-family: var(--font-body);
   font-size: var(--text-base);
   outline: none;
   transition: border-color 0.25s ease, background-color 0.25s ease;
@@ -495,7 +438,7 @@
   margin-right: -40px;
   border: 2px solid rgba(35, 38, 77, 0.6);
   border-radius: 50%;
-  font-family: var(--typewriter);
+  font-family: var(--font-body);
   font-size: 9px;
   font-weight: 700;
   line-height: 1.3;
@@ -520,16 +463,12 @@
   rotate: 4deg;
 }
 
-.ct-post__stamp > img {
-  padding: 6px;
-  background: #d9ecf4;
-}
-
-.ct-post__stamp img {
+.ct-post__stamp > svg {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
+  padding: 10px 8px;
+  background: #d9ecf4;
+  color: var(--ink-c);
 }
 
 .ct-post__to {
@@ -546,7 +485,7 @@
 
 .ct-post__to span {
   margin-right: 6px;
-  font-family: var(--typewriter);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 700;
   text-transform: none;
@@ -594,29 +533,13 @@
     rotate: 0deg;
   }
 
-  /* No celular o cartão fica mais alto, para os canais do verso caberem com texto legível */
+  /* No celular o cartão fica um pouco mais alto, para os textos caberem legíveis */
   .ct-id__inner {
-    aspect-ratio: 1.08;
+    aspect-ratio: 1.2;
   }
 
-  .ct-id__back {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    padding: 4cqw;
-  }
-
-  .ct-back__art {
-    flex-direction: row;
-    justify-content: center;
-    gap: 0;
-  }
-
-  .ct-back__art img {
-    width: 22cqw;
-  }
-
-  .ct-back__sign {
-    display: none;
+  .ct-back__note {
+    width: 100%;
   }
 
   .ct-post {
@@ -646,7 +569,6 @@
     scale: 0.75;
     transform-origin: top right;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {

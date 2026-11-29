@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { contactMethods, formspreeEndpoint } from '../../data/portfolio'
+import BatLogo from '../ui/BatLogo'
 import Icon from '../ui/Icon'
 import SentModal from './SentModal'
 import './Contact.css'
@@ -167,9 +168,9 @@ export default function Contact() {
                       <dd>EMÍLLY SÁTIRO</dd>
                     </div>
                     <div>
-                      <dt>curso:</dt>
+                      <dt>formação:</dt>
                       <dd>
-                        C. COMPUTAÇÃO <small>(UFPI)</small>
+                        SISTEMAS DE INFORMAÇÃO <small>(UFPI)</small>
                       </dd>
                     </div>
                     <div>
@@ -183,31 +184,17 @@ export default function Contact() {
                       <dd>ABERTA A PROJETOS</dd>
                     </div>
                   </dl>
-                  <p className="ct-id__warn">*feito pixel por pixel, cópia não autorizada*</p>
                   <span className="ct-id__sign" aria-hidden="true">
                     Emílly
                   </span>
                   <p className="ct-id__date">{TODAY}</p>
                 </article>
 
-                {/* Verso: papel quadriculado com os adesivos da arte e os canais */}
+                {/* Verso: papel quadriculado com estrelas e o bilhete com os canais */}
                 <article className="ct-id__face ct-id__back">
                   {STARS.map(([x, y], i) => (
                     <Star key={i} x={x} y={y} s={i % 3 === 0 ? 1.3 : 1} />
                   ))}
-                  <div className="ct-back__art" aria-hidden="true">
-                    {[1, 2, 3].map((n) => (
-                      <img
-                        key={n}
-                        src={`/images/contact-sticker-${n}.webp`}
-                        alt=""
-                        width="300"
-                        height="252"
-                        loading="lazy"
-                      />
-                    ))}
-                    <span className="ct-back__sign">emílly sátiro</span>
-                  </div>
                   <div className="ct-back__note">
                     <h3 className="ct-back__title">Fale comigo</h3>
                     <ul className="ct-back__list">
@@ -268,7 +255,7 @@ export default function Contact() {
                   <span>CORREIO PIXEL</span>
                 </span>
                 <span className="ct-post__stamp">
-                  <img src="/images/contact-sticker-3.webp" alt="" width="300" height="252" loading="lazy" />
+                  <BatLogo size={58} />
                 </span>
               </div>
 
