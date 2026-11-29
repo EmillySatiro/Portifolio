@@ -43,7 +43,7 @@
 
 .cv-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.7fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   grid-template-rows: auto auto 1fr;
   column-gap: clamp(24px, 3vw, 48px);
   max-width: 1360px;
@@ -80,7 +80,7 @@
 
 .cv-paper__sheet {
   position: relative;
-  width: clamp(220px, 21vw, 310px);
+  width: clamp(240px, 24vw, 360px);
   aspect-ratio: 1 / 1.38;
   padding: 9% 8%;
   rotate: 5deg;
@@ -172,16 +172,42 @@
   justify-items: stretch;
 }
 
-/* ---------- Cartão da experiência escolhida ---------- */
-.cv-card {
+/* ---------- Cartão da experiência escolhida, sobre uma pilha de papéis ---------- */
+.cv-pile {
   grid-column: 1;
   grid-row: 2;
   position: relative;
+  max-width: 760px;
+  margin-top: var(--space-6);
+}
+
+.cv-pile::before,
+.cv-pile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f4efe4;
+  box-shadow: 0 20px 40px -30px rgba(21, 22, 46, 0.5), 0 0 0 1px #e2dacb;
+}
+
+.cv-pile::before {
+  rotate: -3.2deg;
+  translate: -10px 8px;
+  background: #ece6d9;
+}
+
+.cv-pile::after {
+  rotate: 2deg;
+  translate: 12px 4px;
+}
+
+.cv-card {
+  position: relative;
+  z-index: 1;
   display: grid;
   align-content: start;
   gap: var(--space-2);
-  margin-top: var(--space-6);
-  padding: clamp(24px, 2.6vw, 40px);
+  padding: clamp(24px, 2.8vw, 44px);
   background: #fbf8f1;
   box-shadow: 0 30px 50px -34px rgba(21, 22, 46, 0.5), 0 0 0 1px #e6dfd2;
   outline: 1px solid #ddd3c2;
@@ -300,74 +326,55 @@
   text-underline-offset: 3px;
 }
 
-/* ---------- Experiências em caixas com contorno ---------- */
-.cv-list {
-  grid-column: 3;
-  grid-row: 1 / 4;
-  align-self: center;
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* ---------- Segmentos (um por experiência) ---------- */
+.cv-steps {
+  display: flex;
+  gap: 6px;
+  margin: 0 calc(34px + var(--space-6)) var(--space-4) 0; /* não encosta na fita */
 }
 
-.cv-list li {
-  padding-left: var(--shift);
-}
-
-.cv-box {
+.cv-step {
   position: relative;
-  display: grid;
-  gap: 2px;
-  width: 100%;
-  max-width: 360px;
-  padding: 12px 20px 14px;
-  border: 2.5px solid #2b2a33;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 8px 18px -12px rgba(21, 22, 46, 0.5);
-  text-align: center;
-  transition: background-color 0.3s ease, color 0.3s ease, translate 0.4s var(--ease-out);
+  flex: 1;
+  height: 16px;
+  padding: 0;
+  cursor: pointer;
 }
 
-.cv-box:hover {
-  translate: -6px 0;
-  background: #fff;
-}
-
-.cv-box__role {
-  font-weight: 700;
-  font-size: var(--text-sm);
-  line-height: 1.25;
-}
-
-.cv-box__company {
-  font-size: var(--text-xs);
-  color: var(--muted);
-}
-
-.cv-box.is-active {
-  background: #15162e;
-  border-color: #15162e;
-  color: #fff;
-}
-
-.cv-box.is-active .cv-box__company {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* Linha que enche enquanto a experiência fica na tela; ao encher, passa para a próxima */
-.cv-box__bar {
+/* Trilho fino no meio de uma área de clique mais alta */
+.cv-step::before,
+.cv-step__fill {
+  content: '';
   position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 5px;
-  height: 3px;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #8ad7eb, #b597f0);
+}
+
+.cv-step::before {
+  background: #e1dace;
+  transition: background-color 0.2s ease;
+}
+
+.cv-step:hover::before {
+  background: #cfc6b6;
+}
+
+.cv-step.is-done::before {
+  background: #414575;
+}
+
+.cv-step__fill {
+  background: linear-gradient(90deg, #414575, #7b3fc4);
   transform-origin: left;
   animation: cv-bar 7s linear forwards;
+}
+
+.cv-step:focus-visible {
+  outline: 2px solid #414575;
+  outline-offset: 2px;
 }
 
 @keyframes cv-bar {
@@ -379,8 +386,8 @@
   }
 }
 
-.curriculum.is-paused .cv-box__bar,
-.cv-stage:has(.cv-card:hover, .cv-list:hover) .cv-box__bar {
+.curriculum.is-paused .cv-step__fill,
+.cv-pile:hover .cv-step__fill {
   animation-play-state: paused;
 }
 
@@ -475,17 +482,9 @@
     width: min(62vw, 280px);
   }
 
-  .cv-card,
+  .cv-pile,
   .cv-apps {
     margin-top: 0;
-  }
-
-  .cv-list li {
-    padding-left: calc(var(--shift) * 0.5);
-  }
-
-  .cv-box {
-    max-width: none;
   }
 }
 

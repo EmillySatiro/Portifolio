@@ -23,8 +23,8 @@ const ROWS = [technologies.slice(0, half), technologies.slice(half)]
   Trajetória + tecnologias (referência: página "Qualifications" de portfólio).
   - Título enorme no topo, com a folha do currículo sobreposta a ele no lugar da foto.
   - À esquerda, a experiência escolhida num cartão de papel com fita e selo.
-  - À direita, todas as experiências em caixas com contorno, desencontradas; a escolhida fica escura
-    e uma linha enche enquanto ela está na tela, passando sozinha para a próxima.
+  - O cartão fica sobre uma pilha de papéis e tem um segmento por experiência (como stories):
+    o atual enche enquanto ela está na tela e passa sozinho para a próxima.
   - Embaixo, as tecnologias como ícones de app em duas faixas que deslizam.
 */
 export default function Curriculum() {
@@ -86,48 +86,47 @@ export default function Curriculum() {
           </figcaption>
         </figure>
 
-        {/* Experiência escolhida: cartão de papel (a key nova faz a entrada animar a cada troca) */}
-        <article key={current} className="cv-card" aria-live="polite">
-          <span className="cv-card__ribbon" aria-hidden="true" />
-          <header className="cv-card__top">
-            <Bat className="cv-card__seal" color="#414575" />
-            <span className="cv-card__count">
-              {String(current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
-          </header>
-          <p className="cv-card__period">{item.period}</p>
-          <h3 className="cv-card__role">{item.title}</h3>
-          <p className="cv-card__company">{item.company}</p>
-          <p className="cv-card__desc">{item.description}</p>
-          <footer className="cv-card__foot">
-            <button type="button" className="cv-card__nav" onClick={() => setCurrent((current - 1 + total) % total)} aria-label="Experiência anterior">
-              <Icon name="arrowLeft" size={16} />
-            </button>
-            <button type="button" className="cv-card__next" onClick={() => setCurrent(next)}>
-              Próxima: <strong>{experiences[next].title}</strong> <Icon name="arrowRight" size={16} />
-            </button>
-          </footer>
-        </article>
+        {/* Experiência escolhida: cartão de papel sobre uma pilha de outros (a key nova anima a troca) */}
+        <div className="cv-pile">
+          <article key={current} className="cv-card" aria-live="polite">
+            <span className="cv-card__ribbon" aria-hidden="true" />
 
-        {/* Todas as experiências em caixas com contorno */}
-        <ol className="cv-list" aria-label="Experiências">
-          {experiences.map((exp, i) => (
-            <li key={`${exp.title}-${exp.company}`} style={{ '--shift': [0, 34, 12, 46, 4, 28, 40, 16][i % 8] + 'px' }}>
-              <button
-                type="button"
-                className={`cv-box${i === current ? ' is-active' : ''}`}
-                aria-current={i === current ? 'true' : undefined}
-                onClick={() => setCurrent(i)}
-              >
-                <span className="cv-box__role">{exp.title}</span>
-                <span className="cv-box__company">{exp.company}</span>
-                {i === current && (
-                  <span key={current} className="cv-box__bar" aria-hidden="true" onAnimationEnd={() => setCurrent(next)} />
-                )}
+            {/* Um segmento por experiência, como stories: o atual enche e passa sozinho para o próximo */}
+            <nav className="cv-steps" aria-label="Experiências">
+              {experiences.map((exp, i) => (
+                <button
+                  key={`${exp.title}-${exp.company}`}
+                  type="button"
+                  className={`cv-step${i < current ? ' is-done' : ''}${i === current ? ' is-now' : ''}`}
+                  aria-label={`${exp.title} · ${exp.company}`}
+                  aria-current={i === current ? 'true' : undefined}
+                  onClick={() => setCurrent(i)}
+                >
+                  {i === current && <span className="cv-step__fill" onAnimationEnd={() => setCurrent(next)} />}
+                </button>
+              ))}
+            </nav>
+
+            <header className="cv-card__top">
+              <Bat className="cv-card__seal" color="#414575" />
+              <span className="cv-card__count">
+                {String(current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
+            </header>
+            <p className="cv-card__period">{item.period}</p>
+            <h3 className="cv-card__role">{item.title}</h3>
+            <p className="cv-card__company">{item.company}</p>
+            <p className="cv-card__desc">{item.description}</p>
+            <footer className="cv-card__foot">
+              <button type="button" className="cv-card__nav" onClick={() => setCurrent((current - 1 + total) % total)} aria-label="Experiência anterior">
+                <Icon name="arrowLeft" size={16} />
               </button>
-            </li>
-          ))}
-        </ol>
+              <button type="button" className="cv-card__next" onClick={() => setCurrent(next)}>
+                Próxima: <strong>{experiences[next].title}</strong> <Icon name="arrowRight" size={16} />
+              </button>
+            </footer>
+          </article>
+        </div>
 
         {/* Tecnologias como ícones de app, em duas faixas que deslizam em sentidos opostos */}
         <div className="cv-apps">
