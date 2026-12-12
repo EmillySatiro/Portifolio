@@ -9,6 +9,53 @@ export const academicLinks = [
 // slug: usado na URL (?noticia=slug). Fotos em public/images/academic/ (WebP); a primeira é a de destaque.
 export const news = [
   {
+    slug: 'mestrado-ppgee',
+    section: 'Pós-graduação',
+    date: '12 dez. 2026',
+    location: 'PPGEE · UFPI',
+    headline: 'Aprovada no Mestrado em Engenharia Elétrica da UFPI',
+    lead: 'Mais um capítulo começando: depois da graduação em Sistemas de Informação, sigo para o mestrado no Programa de Pós-Graduação em Engenharia Elétrica (PPGEE) da UFPI.',
+    paragraphs: [
+      'É com muita alegria que compartilho minha aprovação no Mestrado em Engenharia Elétrica da Universidade Federal do Piauí, no processo seletivo do biênio 2027/2029, em 8º lugar na ampla concorrência.',
+      'Sigo para essa nova etapa da trajetória acadêmica levando a vontade de aprender, pesquisar e desenvolver novas soluções por meio da tecnologia. Que venham os novos desafios, aprendizados e conquistas!',
+    ],
+    photos: [
+      { src: '/images/academic/mestrado-1.webp', alt: 'Resultado final da seleção do PPGEE/UFPI com Clara Emilly Sousa Sátiro aprovada em 8º lugar' },
+    ],
+  },
+  {
+    slug: 'formatura-fotos',
+    section: 'Formatura',
+    date: '10 dez. 2026',
+    location: 'UFPI',
+    headline: 'Saíram as fotos oficiais da formatura em Sistemas de Informação',
+    lead: 'Um pouquinho de um dos dias mais especiais da nossa trajetória, agora com os registros oficiais.',
+    paragraphs: [
+      'As fotos oficiais finalmente saíram! Agora com direito a registros ao lado de pessoas que fizeram parte dessa história.',
+      'Entre tantas memórias, amizades e conquistas, fica a felicidade de ter vivido tudo isso com quem esteve junto durante a graduação.',
+    ],
+    photos: [
+      { src: '/images/academic/formatura-2.webp', alt: 'Emilly sentada segurando o canudo de Sistemas de Informação' },
+      { src: '/images/academic/formatura-1.webp', alt: 'Emilly de roupa preta em retrato oficial de formatura' },
+    ],
+  },
+  {
+    slug: 'tcc-sistemas-de-informacao',
+    section: 'Graduação',
+    date: '25 nov. 2026',
+    location: 'UFPI · Campus Senador Helvídio Nunes de Barros',
+    headline: 'TCC aprovado com nota máxima: oficialmente formada em Sistemas de Informação',
+    lead: 'A defesa do trabalho “Classificação de macrófagos em imagens microscópicas de leishmaniose visceral canina” encerrou a graduação na UFPI.',
+    paragraphs: [
+      'É oficial: fui aprovada no TCC 3 com nota máxima e agora estou formada em Sistemas de Informação pela Universidade Federal do Piauí, no Campus Senador Helvídio Nunes de Barros. O trabalho foi orientado pelo professor Romuere Rodrigues Veloso e Silva.',
+      'Foram anos de dedicação, desafios, aprendizados e muitas conquistas. Encerro um ciclo muito importante com a sensação de dever cumprido e a felicidade de ver todo esse esforço virar realidade. Que venham os próximos capítulos!',
+    ],
+    links: [{ label: 'Ver publicações', target: 'publicacoes' }],
+    photos: [
+      { src: '/images/academic/tcc-1.webp', alt: 'Apresentação on-line do TCC com o slide de título e a banca' },
+    ],
+  },
+  {
     slug: 'siupi-2026',
     section: 'Pesquisa',
     date: 'nov. 2026',
