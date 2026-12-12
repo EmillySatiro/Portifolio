@@ -17,8 +17,8 @@ export default function About() {
             <article className="about__block" data-reveal>
               <h3 className="about__block-title">Quem sou</h3>
               <p>
-                Sou <strong>Emilly Sátiro</strong>, estudante de Sistemas de Informação na{' '}
-                <strong>Universidade Federal do Piauí (UFPI)</strong> em Picos - PI, com experiência em Desenvolvimento
+                Sou <strong>Emilly Sátiro</strong>, formada em Sistemas de Informação e mestranda em Engenharia Elétrica pela{' '}
+                <strong>Universidade Federal do Piauí (UFPI)</strong>, com experiência em Desenvolvimento
                 Full Stack, Desenvolvimento Front-end, prototipação de interfaces (UI/UX) e integração de soluções
                 tecnológicas.
               </p>

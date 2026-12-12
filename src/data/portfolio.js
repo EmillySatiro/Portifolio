@@ -50,14 +50,14 @@ export const interests = [
 export const aboutFacts = [
   {
     icon: 'graduation',
-    label: 'Formação',
+    label: 'Formada em',
     value: 'Sistemas de Informação',
     detail: 'Universidade Federal do Piauí (UFPI)',
   },
   {
     icon: 'book',
-    label: 'Mestrado · Aluna especial',
-    value: 'Ciência da Computação',
+    label: 'Mestranda',
+    value: 'Engenharia Elétrica',
     detail: 'Universidade Federal do Piauí (UFPI)',
   },
   {
