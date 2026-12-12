@@ -71,7 +71,7 @@ export const aboutFacts = [
 
 export const socials = [
   { name: 'GitHub', icon: 'github', url: 'https://github.com/EmillySatiro' },
-  { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/emilly-s%C3%A1tiro-94912a369/' },
+  { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/emillysatiro/' },
 ]
 
 export const contactMethods = [
