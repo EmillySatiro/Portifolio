@@ -84,8 +84,8 @@ export const contactMethods = [
   {
     title: 'LinkedIn',
     icon: 'linkedin',
-    detail: 'linkedin.com/in/emilly-sátiro',
-    link: 'https://www.linkedin.com/in/emilly-s%C3%A1tiro-94912a369/',
+    detail: 'linkedin.com/in/emillysatiro',
+    link: 'https://www.linkedin.com/in/emillysatiro/',
   },
   {
     title: 'GitHub',
@@ -154,24 +154,46 @@ export const technologies = [
 // Experiências (resumos tirados do currículo em PDF).
 export const experiences = [
   {
-    title: 'Gerente de Projeto',
-    company: 'IAtrain',
+    title: 'Gerente de Projetos Administrativo',
+    company: 'IATrain',
     period: 'out. 2026 — atual',
-    description: 'Na IAtrain, depois do estágio em front-end, passei a gerenciar projetos: acompanho o planejamento e as entregas, faço a ponte entre as demandas e a equipe de desenvolvimento e uso a vivência técnica com React, TypeScript e Figma para alinhar o que é pedido com o que é construído.',
-  },
-  {
-    title: 'Desenvolvedora Front-end',
-    company: 'IAtrain · Estágio Remoto',
-    period: 'mar. 2026 — jun. 2026',
     description:
-      'Desenvolvimento e manutenção de interfaces web com React, TypeScript e Tailwind CSS, com foco em responsividade, organização visual e experiência do usuário. Criei componentes reutilizáveis, validei protótipos no Figma e transformei propostas visuais em funcionalidades. Também participei da correção de problemas de interface e do versionamento em equipe com Git.',
+      'Cuido da gestão administrativa de um projeto da startup financiado por edital de subvenção: contratos, orçamentos, cotações e prestação de contas. Também representei a IATrain no Scale Deep Tech Piauí 2026, apresentando o roadmap tecnológico, a propriedade intelectual e a estratégia comercial.',
   },
   {
     title: 'Coautora & Dev Full Stack',
     company: 'Sistema PREMAUT (UFPI)',
-    period: 'mar. 2026 — jun. 2026',
+    period: 'mar. 2026 — atual',
     description:
       'Liderei o desenvolvimento da plataforma de gestão do Projeto PREMAUT, um produto patenteado do qual sou coautora, do levantamento de requisitos à implantação em servidor. Fiz o front-end em React e TypeScript, participei da API REST em FastAPI e estruturei o banco PostgreSQL com Docker. A plataforma cuida de usuários, participantes, relatórios, publicações, eventos e documentos, e eu fui a ponte entre o cliente e a equipe.',
+  },
+  {
+    title: 'Pesquisadora em Deep Learning e Visão Computacional',
+    company: 'PAVIC (UFPI)',
+    period: 'set. 2024 — atual',
+    description:
+      'Pesquiso Redes Neurais Convolucionais e pré-processamento de imagens para classificar macrófagos infectados e não infectados por Leishmaniose Visceral Canina em imagens de medula óssea. Treino e valido os modelos com PyTorch e TensorFlow em servidores NVIDIA, contribuindo para trabalhos científicos, sempre como apoio às análises parasitológicas, sem substituir a avaliação profissional.',
+  },
+  {
+    title: 'Diretora de Marketing & Front-end',
+    company: 'Juá Soluções em Tecnologia',
+    period: 'mai. 2025 — dez. 2026',
+    description:
+      'Lidero o marketing e a comunicação da empresa júnior: planejamento de campanhas, calendário editorial, materiais gráficos e identidade visual no Figma e no Canva. Também crio interfaces e protótipos para os projetos digitais, participo do desenvolvimento front-end com React e TypeScript e apoio o levantamento de requisitos e a apresentação das soluções aos clientes.',
+  },
+  {
+    title: 'Diretora de Ensino',
+    company: 'Liga Acadêmica de Data Science (LADS)',
+    period: 'nov. 2024 — jun. 2026',
+    description:
+      'Coordenei as atividades de ensino e capacitação da liga acadêmica: organizei palestras, minicursos, oficinas e encontros para o desenvolvimento técnico dos membros. Defini temas, cronogramas e formatos conforme as necessidades da equipe e articulei membros, palestrantes e colaboradores para tirar as ações do papel.',
+  },
+  {
+    title: 'Desenvolvedora Front-end',
+    company: 'IATrain · Estágio Remoto',
+    period: 'mar. 2026 — jun. 2026',
+    description:
+      'Desenvolvimento e manutenção de interfaces web com React, TypeScript e Tailwind CSS, com foco em responsividade, organização visual e experiência do usuário. Criei componentes reutilizáveis, validei protótipos no Figma e transformei propostas visuais em funcionalidades. Também participei da correção de problemas de interface e do versionamento em equipe com Git.',
   },
   {
     title: 'UI/UX Designer',
@@ -181,25 +203,11 @@ export const experiences = [
       'Criei o design do site oficial do Simpósio de Sistemas de Informação da UFPI, a partir da identidade temática do evento. Fiz wireframes, layouts e protótipos de alta fidelidade no Figma, organizando programação, palestras, minicursos, inscrições e trabalhos, e defini componentes, tipografia e cores para uma interface responsiva entregue à equipe de implementação.',
   },
   {
-    title: 'Diretora de Marketing & Front-end',
-    company: 'Juá Soluções em Tecnologia',
-    period: 'mai. 2025 — atual',
-    description:
-      'Lidero o marketing e a comunicação da empresa júnior: planejamento de campanhas, calendário editorial, materiais gráficos e identidade visual no Figma e no Canva. Também crio interfaces e protótipos para os projetos digitais, participo do desenvolvimento front-end com React e TypeScript e apoio o levantamento de requisitos e a apresentação das soluções aos clientes.',
-  },
-  {
     title: 'UI/UX Designer',
     company: 'Site Institucional Juá',
     period: 'mar. 2025 — ago. 2025',
     description:
       'Projetei a interface do site institucional da Juá, do levantamento de requisitos ao protótipo final. Estruturei a arquitetura de informação e os fluxos de navegação, criei wireframes e protótipos de alta fidelidade no Figma com a identidade visual da empresa e acompanhei a equipe de desenvolvimento para que o site saísse fiel ao protótipo.',
-  },
-  {
-    title: 'Diretora de Ensino',
-    company: 'Liga Acadêmica de SI (LADS)',
-    period: 'abr. 2025 — mai. 2026',
-    description:
-      'Coordenei as atividades de ensino e capacitação da liga acadêmica: organizei palestras, minicursos, oficinas e encontros para o desenvolvimento técnico dos membros. Defini temas, cronogramas e formatos conforme as necessidades da equipe e articulei membros, palestrantes e colaboradores para tirar as ações do papel.',
   },
   {
     title: 'Desenvolvedora Full Stack',
