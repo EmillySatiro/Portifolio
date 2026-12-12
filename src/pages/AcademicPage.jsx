@@ -49,7 +49,7 @@ function Lightbox({ photos, index, onChange, onClose }) {
         <figure>
           <img src={photo.src} alt={photo.alt} />
           <figcaption>
-            {photo.alt} <span>{index + 1} / {photos.length}</span>
+            <span>{index + 1} / {photos.length}</span>
           </figcaption>
         </figure>
       )}
@@ -88,7 +88,6 @@ function Article({ item, onOpenPhoto }) {
             <img className="ac-article__cover-bg" src={cover.src} alt="" aria-hidden="true" />
             <img className="ac-article__cover-img" src={cover.src} alt={cover.alt} />
           </button>
-          <figcaption>{cover.alt}</figcaption>
         </figure>
       )}
 

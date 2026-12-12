@@ -89,12 +89,6 @@
   object-fit: contain;
 }
 
-.ac-article__cover figcaption {
-  margin-top: 0.6rem;
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
 .ac-article__body {
   display: grid;
   gap: 1.1rem;
