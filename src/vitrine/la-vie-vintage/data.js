@@ -7,15 +7,13 @@ export const nav = [
   { id: 'contato', label: 'Contato' },
 ]
 
-// Peças em destaque: "art" escolhe a ilustração e "bg" a cor do fundo da foto
+// Garimpos em destaque: "img" é a foto em public/images/vitrine/la-vie-vintage/
 export const pieces = [
-  { name: 'Vestido Floral', era: 'Anos 70', size: 'M', price: 'R$ 89', art: 'dress', bg: '#efd9c4' },
-  { name: 'Jaqueta de Couro', era: 'Anos 80', size: 'G', price: 'R$ 149', art: 'jacket', bg: '#d9d4cc' },
-  { name: 'Bolsa de Palha', era: 'Anos 60', size: 'Único', price: 'R$ 59', art: 'bag', bg: '#f3d7de' },
-  { name: 'Bota Western', era: 'Anos 90', size: '37', price: 'R$ 129', art: 'boot', bg: '#d6dde3' },
+  { name: 'Mix de Pulseiras', era: 'Anos 2000', size: 'Único', price: 'R$ 49', img: 'pulseiras.jpg' },
+  { name: 'Saia Plissada com Pelo', era: 'Anos 2000', size: 'P', price: 'R$ 79', img: 'saia.jpg' },
+  { name: 'Jaqueta de Couro', era: 'Anos 80', size: 'M', price: 'R$ 149', img: 'jaqueta.jpg' },
+  { name: 'Bolsa Xadrez com Laço', era: 'Anos 90', size: 'Único', price: 'R$ 189', img: 'bolsa.jpg' },
 ]
-
-export const tags = ['Curadoria', 'Peças únicas', 'Moda circular', 'Garimpo']
 
 export const categories = [
   { title: 'Roupas', items: ['Vestidos e saias', 'Camisas e blusas', 'Jaquetas e casacos'] },

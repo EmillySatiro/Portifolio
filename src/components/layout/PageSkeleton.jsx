@@ -3,7 +3,7 @@ import { usePageTheme } from '../../hooks/usePageTheme'
 import './PageSkeleton.css'
 
 // Páginas de tema claro: o esqueleto já aparece claro, sem piscar escuro antes
-const LIGHT_PAGES = ['/projetos', '/academico']
+const LIGHT_PAGES = ['/projetos', '/academico', '/vitrine']
 
 // Esqueleto mostrado enquanto o código de uma página ainda está chegando:
 // título, linhas de texto e blocos no formato das páginas, com um brilho passando.

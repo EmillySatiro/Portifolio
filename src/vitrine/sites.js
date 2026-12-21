@@ -6,7 +6,18 @@ export const sites = [
     name: 'La Vie Vintage',
     kind: 'Brechó',
     summary: 'Site de um brechó com peças garimpadas, categorias, como comprar e contato.',
-    colors: { bg: '#f3efea', accent: '#f2b8c6', ink: '#161616' },
+    colors: { bg: '#f3efea', accent: '#6b1424', ink: '#161616' },
+    // Capa do site, reproduzida no cartão da Vitrine (mesma imagem, letras e textos da capa de verdade)
+    cover: {
+      image: '/images/vitrine/la-vie-vintage/onca.jpg',
+      title: ['La Vie', 'Vintage'],
+      kicker: 'Um brechó',
+      list: 'Roupas · Acessórios · Bolsas · Calçados',
+      line: ['Peças com história,', 'prontas para uma nova vida.'],
+      font: "'Pinyon Script', cursive",
+      fontHref: 'https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap',
+    },
+    isNew: true,
     load: () => import('./la-vie-vintage/LaVieVintage'),
   },
 ]

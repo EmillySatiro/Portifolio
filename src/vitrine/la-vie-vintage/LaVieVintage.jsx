@@ -1,5 +1,5 @@
-import Art from './Art'
-import { categories, channels, nav, pieces, steps, tags } from './data'
+import { useEffect, useRef } from 'react'
+import { categories, channels, nav, pieces, steps } from './data'
 import './LaVieVintage.css'
 
 /*
@@ -15,45 +15,31 @@ const Star = ({ className }) => (
 )
 
 // Letras em contas (como pulseira de miçanga) ou em azulejos
-const Beads = ({ word, variant = 'bead', className = '' }) => (
-  <span className={`lvv-beads lvv-beads--${variant} ${className}`} aria-label={word}>
-    {word.split('').map((letter, i) => (
-      <span key={i} aria-hidden="true" style={{ '--i': i }}>
-        {letter}
-      </span>
-    ))}
-  </span>
-)
-
-// Estampa de zebra com pelúcia, gerada em SVG (capa)
-const Fur = () => (
-  <svg className="lvv-hero__fur" preserveAspectRatio="none" viewBox="0 0 800 400" aria-hidden="true">
-    <filter id="lvv-zebra" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="3" seed="7" />
-      <feColorMatrix
-        type="matrix"
-        values="0 0 0 0 0.93  0 0 0 0 0.91  0 0 0 0 0.88  -9 0 0 0 5.4"
-      />
-      <feGaussianBlur stdDeviation="1.4" />
-    </filter>
-    <filter id="lvv-hair">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.08" numOctaves="2" seed="3" />
-      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 -0.2" />
-    </filter>
-    <rect width="800" height="400" fill="#2a2725" />
-    <rect width="800" height="400" filter="url(#lvv-zebra)" transform="rotate(-18 400 200) scale(1.4)" />
-    <rect width="800" height="400" filter="url(#lvv-hair)" opacity="0.5" />
-  </svg>
-)
-
 export default function LaVieVintage() {
+  // Animações ao rolar: cada seção com data-reveal ganha "is-in" quando aparece na tela
+  const root = useRef(null)
+  useEffect(() => {
+    const els = root.current?.querySelectorAll('[data-reveal]') ?? []
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-in')
+          io.unobserve(entry.target)
+        }),
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
   const go = (id) => (e) => {
     e.preventDefault()
     document.getElementById(`lvv-${id}`)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <div className="lvv">
+    <div className="lvv" ref={root}>
       {/* Menu */}
       <header className="lvv-nav">
         <Star className="lvv-nav__star" />
@@ -68,39 +54,44 @@ export default function LaVieVintage() {
 
       {/* Capa */}
       <section className="lvv-hero">
-        <Fur />
         <h1 className="lvv-hero__name">
-          <span>La Vie</span>
-          <span>Vintage</span>
+          <span data-text="La Vie">La Vie</span>
+          <span data-text="Vintage">Vintage</span>
         </h1>
         <p className="lvv-hero__kind">Um brechó</p>
         <p className="lvv-hero__list">Roupas · Acessórios · Bolsas · Calçados</p>
         <p className="lvv-hero__line">
-          peças com história,
+          Peças com história,
           <br />
           prontas para uma nova vida.
         </p>
       </section>
 
       {/* Peças garimpadas */}
-      <section id="lvv-pecas" className="lvv-work">
+      <section id="lvv-pecas" className="lvv-work" data-reveal>
         <h2 className="lvv-title">
-          Peças <i /> garimpadas
+          Garimpos
         </h2>
-        <Star className="lvv-work__star" />
         <ul className="lvv-work__list">
           {pieces.map((piece, i) => (
-            <li key={piece.name} className={`lvv-piece lvv-piece--${i}`}>
+            <li key={piece.name} className={`lvv-piece lvv-piece--${i}`} style={{ '--i': i }}>
               <p className="lvv-piece__meta">
                 <span>{String(i + 1).padStart(2, '0')}</span>
                 <strong>{piece.name}</strong>
                 {piece.era} · Tam. {piece.size}
-                <a href="#lvv-contato" onClick={go('contato')}>
-                  [ {piece.price} ↗ ]
-                </a>
               </p>
-              <div className="lvv-piece__photo" style={{ background: piece.bg }}>
-                <Art name={piece.art} />
+              <div className="lvv-piece__photo">
+                <img
+                  src={`/images/vitrine/la-vie-vintage/${piece.img}`}
+                  alt={piece.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {/* Etiqueta de preço pendurada na foto */}
+                <a className="lvv-price" href="#lvv-contato" onClick={go('contato')} aria-label={`${piece.price}, quero esta peça`}>
+                  <small>por</small>
+                  {piece.price}
+                </a>
               </div>
             </li>
           ))}
@@ -108,30 +99,41 @@ export default function LaVieVintage() {
       </section>
 
       {/* Sobre */}
-      <section id="lvv-sobre" className="lvv-about">
+      <section id="lvv-sobre" className="lvv-about" data-reveal>
         <h2 className="lvv-about__hi">
-          Oi, somos a <Beads word="LAVIE" className="lvv-about__beads" />
+          Oi, somos a <span className="lvv-about__name">La Vie</span>
         </h2>
         <div className="lvv-about__text">
           <p>
-            Somos um brechó que garimpa peças com história: roupas, bolsas e acessórios que merecem uma segunda
-            chance.
+            Somos um brechó que acredita que a moda está sempre se reinventando e que toda peça merece uma nova
+            oportunidade de fazer parte de uma história. Nosso trabalho começa no garimpo de roupas, bolsas e
+            acessórios únicos, escolhidos cuidadosamente por seu estilo, qualidade e personalidade.
           </p>
           <p>
-            Cada peça é escolhida a dedo, lavada, revisada e fotografada com carinho antes de chegar até você.
+            Cada item passa por um processo de curadoria, higienização e revisão, garantindo que chegue até você em
+            boas condições e pronto para ganhar uma nova vida.
           </p>
-          <ul className="lvv-pills">
-            {tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+          <p>
+            Mais do que vender roupas, queremos proporcionar uma experiência de compra especial, incentivando o
+            consumo consciente, valorizando a moda circular e mostrando que é possível encontrar peças incríveis sem
+            abrir mão da autenticidade, da economia e do estilo.
+          </p>
+          <p>
+            Afinal, algumas peças são especiais demais para ficarem esquecidas no guarda-roupa: elas só precisam de
+            uma nova história para contar.
+          </p>
         </div>
         <figure className="lvv-polaroid">
-          <div className="lvv-polaroid__img">
-            <Art name="dress" className="lvv-polaroid__a" />
-            <Art name="bag" className="lvv-polaroid__b" />
-          </div>
-          <figcaption>nossa arara ♡</figcaption>
+          <img
+            className="lvv-polaroid__img"
+            src="/images/vitrine/la-vie-vintage/dona.jpg"
+            alt="A dona do La Vie Vintage"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            a dona do garimpo ♡<small>quem escolhe cada peça</small>
+          </figcaption>
         </figure>
       </section>
 
@@ -153,30 +155,44 @@ export default function LaVieVintage() {
       </section>
 
       {/* Como comprar */}
-      <section className="lvv-process">
-        <Beads word="COMPRAR" variant="tile" className="lvv-process__tiles" />
+      <section className="lvv-process" data-reveal>
+        <h2 className="lvv-process__title">
+          Como comprar
+          <small>em 4 passos</small>
+        </h2>
+        {/* Passos como etiquetas de roupa presas numa linha de costura */}
         <ol className="lvv-process__steps">
-          {steps.map((step) => (
-            <li key={step.n}>
-              <strong>
-                <span>{step.n}</span> — {step.title}
-              </strong>
-              {step.text}
+          {steps.map((step, i) => (
+            <li key={step.n} style={{ '--i': i }}>
+              <span className="lvv-step__n">{step.n}</span>
+              <strong>{step.title}</strong>
+              <p>{step.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* Contato: cartaz com tirinhas para destacar */}
-      <section id="lvv-contato" className="lvv-cta">
+      {/* Contato: chamada + cartaz com tirinhas para destacar */}
+      <section id="lvv-contato" className="lvv-cta" data-reveal>
+        <div className="lvv-cta__text">
+          <p className="lvv-cta__eyebrow">Contato</p>
+          <h2 className="lvv-cta__title">Achou a sua peça?</h2>
+          <p className="lvv-cta__lead">
+            Conta pra gente qual peça você quer: a gente separa e guarda por 24 horas enquanto você decide.
+          </p>
+          <span className="lvv-cta__btn">
+            Chamar no WhatsApp <span aria-hidden="true">↗</span>
+          </span>
+        </div>
         <div className="lvv-flyer">
           <span className="lvv-flyer__pin" aria-hidden="true" />
-          <h2>
-            Achou a<br />
-            sua peça?
-          </h2>
-          <p>Conta pra gente qual peça você quer.</p>
-          <span className="lvv-flyer__go">Chamar no WhatsApp ↗</span>
+          <p className="lvv-flyer__brand">La Vie Vintage</p>
+          <h3>
+            Peças únicas,
+            <br />
+            uma de cada.
+          </h3>
+          <p>Destaque uma tirinha e fale com a gente.</p>
           <ul className="lvv-flyer__tabs">
             {channels.map((channel) => (
               <li key={channel}>{channel}</li>

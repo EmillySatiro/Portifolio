@@ -6,12 +6,14 @@
   --lvv-paper: #fbf8f5;
   --lvv-ink: #161616;
   --lvv-soft: #4a4746;
-  --lvv-pink: #f2b8c6;
-  --lvv-pink-deep: #e79aae;
+  --lvv-pink: #6b1424; /* vinho (bordô) */
+  --lvv-pink-deep: #6b1424;
   --lvv-script: 'Pinyon Script', 'Snell Roundhand', cursive;
   --lvv-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   /* Metal escovado das seções do meio */
   --lvv-metal: linear-gradient(115deg, #8e8c8a 0%, #d6d4d1 22%, #9d9a97 40%, #e8e6e3 58%, #a3a09d 78%, #cfccc8 100%);
+  /* Largura da moldura de oncinha da seção Garimpos */
+  --lvv-frame: clamp(12px, 1.8vw, 22px);
   min-height: 100svh;
   background: var(--lvv-bg);
   color: var(--lvv-ink);
@@ -88,6 +90,7 @@
 
 .lvv-nav a:hover {
   background: var(--lvv-pink);
+  color: #fff;
 }
 
 /* ---------- Capa ---------- */
@@ -97,16 +100,9 @@
   min-height: min(78svh, 640px);
   padding: clamp(20px, 4vw, 48px);
   overflow: hidden;
-  color: #f7f3ee;
+  color: #fff;
   isolation: isolate;
-}
-
-.lvv-hero__fur {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
+  background: #2a1a10 url('/images/vitrine/la-vie-vintage/onca.jpg') center / cover;
 }
 
 .lvv-hero::after {
@@ -126,8 +122,14 @@
   font-weight: 400;
   font-size: clamp(4.4rem, 14vw, 12rem);
   line-height: 0.8;
-  color: #f9f1f3;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2), 0 0 30px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 0 30px rgba(0, 0, 0, 0.45);
+}
+
+/* "Vintage" em vinho, com contorno claro para destacar da onça */
+.lvv-hero__name span:last-child {
+  color: var(--lvv-pink);
+  text-shadow: 0 0 2px #fff, 0 0 18px rgba(255, 255, 255, 0.55);
 }
 
 .lvv-hero__name span:last-child {
@@ -186,18 +188,36 @@
 /* ---------- Peças garimpadas (soltas, em alturas diferentes) ---------- */
 .lvv-work {
   position: relative;
-  padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 64px) clamp(60px, 8vw, 110px);
+  padding: calc(clamp(40px, 6vw, 80px) + var(--lvv-frame)) calc(clamp(20px, 5vw, 64px) + var(--lvv-frame))
+    calc(clamp(60px, 8vw, 110px) + var(--lvv-frame));
   background: var(--lvv-paper);
   overflow: hidden;
 }
 
-.lvv-work__star {
+/* ---------- Moldura de oncinha da seção Garimpos ---------- */
+.lvv-work::before,
+.lvv-work::after {
+  content: '';
   position: absolute;
-  left: 50%;
-  bottom: -18%;
-  width: min(80vw, 760px);
-  translate: -50% 0;
-  fill: var(--lvv-pink);
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lvv-work::before {
+  padding: var(--lvv-frame);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23c99a66'/%3E%3Cellipse cx='18' cy='18' rx='11' ry='8' transform='rotate(20 18 18)' fill='%239a4a32' stroke='%236b1424' stroke-width='4.5' stroke-dasharray='13 5 9 6' stroke-linecap='round'/%3E%3Cellipse cx='62' cy='14' rx='9' ry='7' transform='rotate(-15 62 14)' fill='%239a4a32' stroke='%236b1424' stroke-width='4.5' stroke-dasharray='13 5 9 6' stroke-linecap='round'/%3E%3Cellipse cx='84' cy='52' rx='10' ry='8' transform='rotate(35 84 52)' fill='%239a4a32' stroke='%236b1424' stroke-width='4.5' stroke-dasharray='13 5 9 6' stroke-linecap='round'/%3E%3Cellipse cx='40' cy='50' rx='12' ry='9' transform='rotate(-10 40 50)' fill='%239a4a32' stroke='%236b1424' stroke-width='4.5' stroke-dasharray='13 5 9 6' stroke-linecap='round'/%3E%3Cellipse cx='12' cy='72' rx='9' ry='7' transform='rotate(50 12 72)' fill='%239a4a32' stroke='%236b1424' stroke-width='4.5' stroke-dasharray='13 5 9 6' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='82' rx='11' ry='8' transform='rotate(5 60 82)' fill='%239a4a32' stroke='%236b1424' stroke-width='4.5' stroke-dasharray='13 5 9 6' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='8' r='2.6' fill='%236b1424'/%3E%3Ccircle cx='88' cy='26' r='2.2' fill='%236b1424'/%3E%3Ccircle cx='30' cy='32' r='2' fill='%236b1424'/%3E%3Ccircle cx='66' cy='40' r='2.4' fill='%236b1424'/%3E%3Ccircle cx='26' cy='88' r='2.2' fill='%236b1424'/%3E%3Ccircle cx='84' cy='82' r='2' fill='%236b1424'/%3E%3Ccircle cx='4' cy='44' r='2.4' fill='%236b1424'/%3E%3Ccircle cx='48' cy='70' r='1.8' fill='%236b1424'/%3E%3C/svg%3E") 0 0 / 96px;
+  /* Recorta o miolo: só a faixa da borda fica visível */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Filete vinho por dentro da moldura */
+.lvv-work::after {
+  inset: var(--lvv-frame);
+  border: 2px solid var(--lvv-pink);
+  box-shadow: inset 0 0 14px rgba(40, 10, 12, 0.25);
 }
 
 .lvv-work__list {
@@ -237,62 +257,74 @@
   text-transform: uppercase;
 }
 
-.lvv-piece__meta a {
-  margin-top: 2px;
-  font-weight: 600;
-  transition: color 0.2s ease;
-}
-
-.lvv-piece__meta a:hover {
-  color: var(--lvv-pink-deep);
-}
-
 .lvv-piece__photo {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3.4;
+  background: #fff;
   box-shadow: 0 16px 30px -20px rgba(0, 0, 0, 0.45);
   transition: translate 0.35s ease, rotate 0.35s ease;
 }
 
-.lvv-piece__photo svg {
-  width: 74%;
+.lvv-piece__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6%;
+}
+
+/* Etiqueta de preço: vinho, presa no canto da foto */
+.lvv .lvv-price {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  display: grid;
+  justify-items: center;
+  padding: 10px 16px 9px 22px;
+  background: var(--lvv-pink);
+  color: #fff;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
+  rotate: 4deg;
+  box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.5);
+  transition: rotate 0.25s ease, scale 0.25s ease;
+}
+
+/* Furinho da etiqueta */
+.lvv-price::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 6px;
+  height: 6px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.lvv-price small {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.lvv-price:hover,
+.lvv-price:focus-visible {
+  rotate: -2deg;
+  scale: 1.06;
 }
 
 .lvv-piece:hover .lvv-piece__photo {
   translate: 0 -6px;
   rotate: -1.5deg;
-}
-
-/* ---------- Letras em contas / azulejos ---------- */
-.lvv-beads {
-  display: inline-flex;
-  gap: 0.18em;
-}
-
-.lvv-beads span {
-  display: grid;
-  place-items: center;
-  width: 1.45em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 30%, #e8e6e2 70%, #cfcbc6);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25), inset 0 -2px 3px rgba(0, 0, 0, 0.1);
-  color: var(--lvv-ink);
-  font-size: 0.62em;
-  font-weight: 800;
-  translate: 0 calc(sin(var(--i) * 0.9) * 0.45em);
-  rotate: calc(var(--i) * 7deg - 14deg);
-}
-
-.lvv-beads--tile span {
-  width: 1.6em;
-  border-radius: 8px;
-  background: linear-gradient(160deg, #fff, #e6e4e1);
-  font-weight: 500;
-  letter-spacing: 0;
-  translate: 0 calc(sin(var(--i) * 1.3) * 0.3em);
-  rotate: calc(sin(var(--i) * 2.1) * 9deg);
 }
 
 /* ---------- Sobre ---------- */
@@ -317,27 +349,24 @@
   text-transform: uppercase;
 }
 
+/* "La Vie" com a mesma letra e cor da capa ("Vintage") */
+.lvv-about__name {
+  font-family: var(--lvv-script);
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 0.8;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--lvv-pink);
+  text-shadow: 0 0 2px #fff, 0 0 18px rgba(255, 255, 255, 0.55);
+}
+
 .lvv-about__text {
   display: grid;
   gap: 14px;
-  max-width: 46ch;
+  max-width: 58ch;
   font-size: clamp(0.95rem, 1.3vw, 1.1rem);
   line-height: 1.5;
-}
-
-.lvv-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.lvv-pills li {
-  padding: 3px 12px;
-  border: 1.2px solid var(--lvv-ink);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
 }
 
 .lvv-polaroid {
@@ -350,35 +379,33 @@
 }
 
 .lvv-polaroid__img {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: linear-gradient(#e9e2dc, #cfc6bf);
-  filter: grayscale(1) contrast(1.05);
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  background: #eee;
 }
 
-.lvv-polaroid__a,
-.lvv-polaroid__b {
-  position: absolute;
-  width: 70%;
-}
-
-.lvv-polaroid__a {
-  left: 2%;
-  top: 8%;
-}
-
-.lvv-polaroid__b {
-  right: -4%;
-  bottom: 0;
-  width: 56%;
-}
-
+/* Legenda da dona: assinatura em vinho e linha pequena embaixo */
 .lvv-polaroid figcaption {
+  display: grid;
   margin-top: 10px;
   font-family: var(--lvv-script);
-  font-size: 1.6rem;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--lvv-pink);
   text-align: center;
+}
+
+.lvv-polaroid figcaption small {
+  margin-top: 6px;
+  font-family: var(--lvv-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lvv-soft);
 }
 
 /* ---------- Categorias ---------- */
@@ -427,71 +454,213 @@
 
 /* ---------- Como comprar (azulejos de metal) ---------- */
 .lvv-process {
-  padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 64px);
+  padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 64px) clamp(56px, 8vw, 110px);
   background:
-    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px) 0 0 / 72px 72px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px) 0 0 / 72px 72px,
-    var(--lvv-metal);
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.08), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cellipse cx='30' cy='30' rx='16' ry='12' transform='rotate(20 30 30)' fill='%235c1220' stroke='%234a0c18' stroke-width='6' stroke-dasharray='18 7 12 8' stroke-linecap='round'/%3E%3Cellipse cx='104' cy='22' rx='13' ry='10' transform='rotate(-15 104 22)' fill='%235c1220' stroke='%234a0c18' stroke-width='6' stroke-dasharray='18 7 12 8' stroke-linecap='round'/%3E%3Cellipse cx='140' cy='88' rx='15' ry='11' transform='rotate(35 140 88)' fill='%235c1220' stroke='%234a0c18' stroke-width='6' stroke-dasharray='18 7 12 8' stroke-linecap='round'/%3E%3Cellipse cx='66' cy='84' rx='17' ry='13' transform='rotate(-10 66 84)' fill='%235c1220' stroke='%234a0c18' stroke-width='6' stroke-dasharray='18 7 12 8' stroke-linecap='round'/%3E%3Cellipse cx='20' cy='122' rx='13' ry='10' transform='rotate(50 20 122)' fill='%235c1220' stroke='%234a0c18' stroke-width='6' stroke-dasharray='18 7 12 8' stroke-linecap='round'/%3E%3Cellipse cx='100' cy='138' rx='16' ry='12' transform='rotate(5 100 138)' fill='%235c1220' stroke='%234a0c18' stroke-width='6' stroke-dasharray='18 7 12 8' stroke-linecap='round'/%3E%3Ccircle cx='66' cy='12' r='3.5' fill='%234a0c18'/%3E%3Ccircle cx='148' cy='42' r='3' fill='%234a0c18'/%3E%3Ccircle cx='50' cy='54' r='3' fill='%234a0c18'/%3E%3Ccircle cx='110' cy='66' r='3.4' fill='%234a0c18'/%3E%3Ccircle cx='44' cy='148' r='3' fill='%234a0c18'/%3E%3Ccircle cx='142' cy='136' r='3' fill='%234a0c18'/%3E%3Ccircle cx='6' cy='74' r='3.4' fill='%234a0c18'/%3E%3Ccircle cx='80' cy='116' r='2.6' fill='%234a0c18'/%3E%3C/svg%3E") 0 0 / 160px,
+    var(--lvv-pink);
+  color: #fff;
 }
 
-.lvv-process__tiles {
-  display: flex;
-  margin-bottom: clamp(48px, 6vw, 80px);
-  font-size: clamp(2rem, 5vw, 3.6rem);
+/* Mesma letra manuscrita da capa */
+.lvv-process__title {
+  display: grid;
+  justify-items: center;
+  font-family: var(--lvv-script);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 9vw, 7rem);
+  line-height: 0.9;
+  text-align: center;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+.lvv-process__title small {
+  margin-top: 10px;
+  font-family: var(--lvv-sans);
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow: none;
+  color: #e9c9a4;
 }
 
 .lvv-process__steps {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 3vw, 36px);
-  counter-reset: none;
+  gap: clamp(16px, 2.6vw, 32px);
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: 24px;
+}
+
+/* Linha de costura que segura as etiquetas */
+.lvv-process__steps::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -8px;
+  right: -8px;
+  border-top: 2px dashed rgba(233, 201, 164, 0.7);
 }
 
 .lvv-process__steps li {
+  position: relative;
   display: grid;
   align-content: start;
   gap: 8px;
+  padding: 40px 20px 24px;
+  border-radius: 4px 4px 10px 10px;
+  background: var(--lvv-paper);
+  color: var(--lvv-ink);
   font-size: 0.92rem;
-  line-height: 1.4;
+  line-height: 1.45;
+  box-shadow: 0 18px 28px -16px rgba(0, 0, 0, 0.6);
+  transform-origin: 50% -24px;
+  --tilt: -2deg;
+  rotate: var(--tilt);
+  transition: rotate 0.3s ease, translate 0.3s ease;
 }
 
 .lvv-process__steps li:nth-child(even) {
-  margin-top: 48px;
+  --tilt: 2.5deg;
+}
+
+.lvv-process__steps li:hover {
+  translate: 0 -4px;
+  animation-play-state: paused;
+}
+
+/* Furinho e cordão da etiqueta */
+.lvv-process__steps li::before,
+.lvv-process__steps li::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.lvv-process__steps li::before {
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lvv-pink);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.lvv-process__steps li::after {
+  top: -24px;
+  height: 44px;
+  border-left: 2px solid #e9c9a4;
+}
+
+.lvv-step__n {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--lvv-pink);
 }
 
 .lvv-process__steps strong {
+  padding-bottom: 8px;
+  border-bottom: 1.5px dashed rgba(107, 20, 36, 0.35);
+  font-size: 0.85rem;
   font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.lvv-process__steps strong span {
-  display: inline-grid;
-  place-items: center;
-  width: 2em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--lvv-pink);
+.lvv-process__steps p {
+  color: var(--lvv-soft);
 }
 
 /* ---------- Cartaz de contato ---------- */
 .lvv-cta {
   display: grid;
-  place-items: center;
-  padding: clamp(48px, 7vw, 90px) 20px clamp(60px, 8vw, 110px);
-  background: linear-gradient(90deg, #9a9794, #b9b6b2 50%, #9a9794);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(56px, 8vw, 112px) clamp(20px, 7vw, 112px);
+  background:
+    radial-gradient(ellipse at 80% 45%, rgba(107, 20, 36, 0.14), transparent 55%),
+    var(--lvv-bg);
+  overflow: hidden;
+}
+
+.lvv-cta__text {
+  justify-self: end;
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  max-width: 32rem;
+}
+
+.lvv-cta__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lvv-pink);
+}
+
+.lvv-cta__eyebrow::before {
+  content: '';
+  width: 32px;
+  border-top: 2px solid currentColor;
+}
+
+/* Mesma letra manuscrita da capa */
+.lvv-cta__title {
+  font-family: var(--lvv-script);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 7vw, 5.6rem);
+  line-height: 0.95;
+  color: var(--lvv-pink);
+}
+
+.lvv-cta__lead {
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.55;
+  color: var(--lvv-soft);
+}
+
+.lvv-cta__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 15px 28px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--lvv-pink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 26px -14px rgba(107, 20, 36, 0.8);
 }
 
 .lvv-flyer {
   position: relative;
-  width: min(100%, 460px);
-  padding: 44px clamp(22px, 4vw, 40px) 0;
+  width: 100%;
+  padding: 50px clamp(24px, 3vw, 36px) 0;
   background: var(--lvv-pink);
+  color: #fff;
   box-shadow: 0 30px 40px -24px rgba(0, 0, 0, 0.5);
+  rotate: 3deg;
+  transform-origin: 50% 20px;
 }
 
 .lvv-flyer__pin {
   position: absolute;
-  top: 12px;
+  top: 14px;
   left: 50%;
   width: 16px;
   height: 16px;
@@ -501,39 +670,41 @@
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
 }
 
-.lvv-flyer h2 {
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
+.lvv-flyer__brand {
+  font-family: var(--lvv-script);
+  font-size: 2rem;
+  line-height: 1;
+  color: #e9c9a4;
+}
+
+.lvv-flyer h3 {
+  margin: 16px 0 0;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
   text-transform: uppercase;
 }
 
-.lvv-flyer p {
-  margin-top: 14px;
-  font-size: 0.95rem;
-}
-
-.lvv-flyer__go {
-  display: inline-block;
-  margin-top: 24px;
-  font-weight: 700;
-  text-transform: uppercase;
+.lvv-flyer p:not(.lvv-flyer__brand) {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  opacity: 0.9;
 }
 
 /* Tirinhas para destacar, com o picote */
 .lvv-flyer__tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin: 32px calc(-1 * clamp(22px, 4vw, 40px)) 0;
-  border-top: 2px dashed rgba(22, 22, 22, 0.35);
+  margin: 32px calc(-1 * clamp(24px, 3vw, 36px)) 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.45);
 }
 
 .lvv-flyer__tabs li {
   display: grid;
   place-items: center;
   height: 130px;
-  border-left: 2px dashed rgba(22, 22, 22, 0.25);
+  border-left: 2px dashed rgba(255, 255, 255, 0.35);
   font-size: 0.8rem;
   font-weight: 600;
   writing-mode: vertical-rl;
@@ -548,6 +719,238 @@
 .lvv-flyer__tabs li:nth-child(2) {
   rotate: 176deg;
   translate: 2px 6px;
+}
+
+/* ---------- Animações (só para quem não pediu menos movimento) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Capa: nome sobe ao abrir e um brilho desliza pelas letras */
+  .lvv-hero__name span {
+    position: relative;
+    animation: lvv-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .lvv-hero__name span:last-child {
+    animation-delay: 0.2s;
+  }
+
+  .lvv-hero__name span::after {
+    content: attr(data-text);
+    content: attr(data-text) / '';
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    background: linear-gradient(110deg, transparent 42%, rgba(255, 250, 242, 0.95) 50%, transparent 58%) 150% 0 / 250% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    pointer-events: none;
+    animation: lvv-shine 5s ease-in-out 1.2s infinite;
+  }
+
+  .lvv-hero__name span:first-child::after {
+    background-image: linear-gradient(110deg, transparent 42%, rgba(233, 201, 164, 1) 50%, transparent 58%);
+  }
+
+  .lvv-hero__name span:last-child::after {
+    animation-delay: 1.5s;
+  }
+
+  /* Garimpos: as peças vêm de lados diferentes e se encaixam no lugar */
+  .lvv-work .lvv-title,
+  .lvv-work .lvv-piece {
+    opacity: 0;
+    transition:
+      opacity 0.6s ease,
+      transform 1s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  }
+
+  .lvv-work .lvv-title {
+    transform: translateY(30px);
+  }
+
+  .lvv-work .lvv-piece {
+    transform: translate(var(--fx, 0), var(--fy, 80px)) rotate(var(--fr, 0deg));
+    transition-delay: calc(0.15s + var(--i) * 0.14s);
+  }
+
+  .lvv-work .lvv-piece--0 { --fx: -90px; --fy: 60px; --fr: -14deg; }
+  .lvv-work .lvv-piece--1 { --fx: -30px; --fy: 140px; --fr: 9deg; }
+  .lvv-work .lvv-piece--2 { --fx: 30px; --fy: 140px; --fr: -8deg; }
+  .lvv-work .lvv-piece--3 { --fx: 90px; --fy: 60px; --fr: 13deg; }
+
+  .lvv-work.is-in .lvv-title,
+  .lvv-work.is-in .lvv-piece {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Sobre: polaroid cai na mesa e a foto vai sendo revelada */
+  .lvv-about .lvv-about__text > * {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .lvv-about .lvv-about__text > :nth-child(2) { transition-delay: 0.12s; }
+  .lvv-about .lvv-about__text > :nth-child(3) { transition-delay: 0.24s; }
+  .lvv-about .lvv-about__text > :nth-child(4) { transition-delay: 0.36s; }
+
+  .lvv-about .lvv-polaroid {
+    opacity: 0;
+    transform: translateY(50px) rotate(10deg);
+    transition: opacity 0.6s ease, transform 1s cubic-bezier(0.2, 0.9, 0.25, 1.1);
+  }
+
+  .lvv-about .lvv-polaroid__img {
+    clip-path: inset(0 0 100% 0);
+    filter: sepia(0.9) brightness(1.7) contrast(0.6) blur(6px);
+    transition:
+      clip-path 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.5s,
+      filter 2.6s ease 0.9s;
+  }
+
+  .lvv-about.is-in .lvv-about__text > *,
+  .lvv-about.is-in .lvv-polaroid {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lvv-about.is-in .lvv-polaroid__img {
+    clip-path: inset(0);
+    filter: none;
+  }
+
+  /* Como comprar: etiquetas descem até o varal e ficam balançando */
+  .lvv-process .lvv-process__title {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .lvv-process .lvv-process__steps li {
+    opacity: 0;
+    transform: translateY(-40px);
+    transition:
+      opacity 0.5s ease calc(0.2s + var(--i) * 0.15s),
+      transform 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.2s + var(--i) * 0.15s),
+      translate 0.3s ease;
+  }
+
+  .lvv-process.is-in .lvv-process__title,
+  .lvv-process.is-in .lvv-process__steps li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lvv-process.is-in .lvv-process__steps li {
+    animation: lvv-sway 3.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.85s);
+  }
+
+  .lvv-process.is-in .lvv-process__steps li:nth-child(odd) {
+    animation-duration: 3s;
+  }
+
+  /* Achou sua peça: texto sobe, cartaz cai balançando no alfinete e as tirinhas tremulam */
+  .lvv-cta .lvv-cta__text > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .lvv-cta .lvv-cta__text > :nth-child(2) { transition-delay: 0.1s; }
+  .lvv-cta .lvv-cta__text > :nth-child(3) { transition-delay: 0.2s; }
+  .lvv-cta .lvv-cta__text > :nth-child(4) { transition-delay: 0.3s; }
+
+  .lvv-cta.is-in .lvv-cta__text > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lvv-cta .lvv-flyer {
+    opacity: 0;
+  }
+
+  .lvv-cta.is-in .lvv-flyer {
+    opacity: 1;
+    animation: lvv-pin-swing 1.8s ease-out 0.25s both;
+  }
+
+  .lvv-cta.is-in .lvv-flyer__tabs li {
+    animation: lvv-flutter 2.6s ease-in-out 2s infinite;
+  }
+
+  .lvv-cta.is-in .lvv-flyer__tabs li:nth-child(2) { animation-delay: 2.4s; }
+  .lvv-cta.is-in .lvv-flyer__tabs li:nth-child(3) { animation-delay: 2.15s; }
+  .lvv-cta.is-in .lvv-flyer__tabs li:nth-child(4) { animation-delay: 2.6s; }
+
+  /* Brilho passando no botão */
+  .lvv-cta__btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%) 150% 0 / 250% 100% no-repeat;
+    animation: lvv-shine 4s ease-in-out 2.5s infinite;
+  }
+}
+
+@keyframes lvv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes lvv-shine {
+  0% {
+    background-position: 150% 0;
+  }
+  45%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes lvv-sway {
+  0%,
+  100% {
+    rotate: calc(var(--tilt) - 2.5deg);
+  }
+  50% {
+    rotate: calc(var(--tilt) + 2.5deg);
+  }
+}
+
+@keyframes lvv-pin-swing {
+  0% {
+    opacity: 0;
+    transform: translateY(-70px) rotate(-16deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0) rotate(9deg);
+  }
+  58% {
+    transform: rotate(-5deg);
+  }
+  78% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes lvv-flutter {
+  0%,
+  100% {
+    transform: skewY(0deg);
+  }
+  50% {
+    transform: skewY(-4deg);
+  }
 }
 
 /* ---------- Rodapé ---------- */
@@ -651,10 +1054,20 @@
 
   .lvv-process__steps {
     grid-template-columns: 1fr 1fr;
+    row-gap: 48px;
   }
 
-  .lvv-process__tiles {
-    font-size: 1.7rem;
+  .lvv-cta {
+    grid-template-columns: 1fr;
+  }
+
+  .lvv-cta__text {
+    justify-self: start;
+  }
+
+  .lvv-flyer {
+    justify-self: center;
+    max-width: 380px;
   }
 
   .lvv-foot__info {

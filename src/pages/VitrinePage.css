@@ -1,93 +1,158 @@
-/* Vitrine: o joguinho de pixel é o fundo da tela toda; os cartões dos sites ficam no centro */
-.vitrine {
-  --ink: #121212;
-  --muted: #4c4e5c;
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: 100svh;
-  padding: calc(var(--topbar-h) + var(--space-5)) var(--gutter) var(--space-7);
-  overflow: clip;
-  background-color: #f1efea;
+/* Vitrine: mesmo padrão das outras páginas (PageHero no topo, conteúdo no container) */
+.vt-lead {
+  max-width: 52ch;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.vt-lead strong {
   color: var(--ink);
-  color-scheme: light;
 }
 
-.vitrine__card {
-  position: relative;
-  z-index: 1;
+.vt-section {
   display: grid;
-  justify-items: center;
-  gap: var(--space-4);
-  text-align: center;
+  gap: clamp(var(--space-7), 6vw, var(--space-9, 96px));
+  padding-bottom: clamp(var(--space-7), 8vw, 120px);
 }
 
-.vitrine__title {
-  margin: 0;
-  font-family: 'Archivo', var(--font-display);
-  font-stretch: 125%;
-  font-weight: 900;
-  font-size: clamp(2.4rem, 8vw, 6.4rem);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  /* Contorno da cor do fundo: o texto se destaca por cima dos pixels do jogo */
-  -webkit-text-stroke: 0.06em #f1efea;
-  paint-order: stroke fill;
-}
-
-.vitrine__lead {
-  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
-  font-weight: 600;
-  color: #2a2c3a;
-  text-shadow: 0 0 12px #f1efea, 0 0 4px #f1efea;
-}
-
+/* Grade: cresce sozinha conforme entram sites novos */
 .vitrine__sites {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-5);
-  margin: var(--space-4) 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: clamp(var(--space-5), 3vw, var(--space-6));
+  align-items: stretch;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Cartão de site: uma janelinha de navegador nas cores do próprio site */
-.vsite-card {
+.vitrine__sites > li {
   display: grid;
-  justify-items: start;
+}
+
+/* Cartão do próximo site */
+.vsite-soon {
+  display: grid;
+  place-content: center;
+  justify-items: center;
   gap: 6px;
-  width: min(86vw, 340px);
-  padding: 0 22px 20px;
-  overflow: hidden;
-  border: 2px solid #15162e;
-  border-radius: 12px;
-  background: var(--c-bg);
-  color: var(--c-ink);
-  text-align: left;
-  box-shadow: 6px 6px 0 #15162e;
+  min-height: 280px;
+  padding: var(--space-5);
+  border: 2px dashed var(--line-strong);
+  border-radius: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.vsite-soon__plus {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.vsite-soon__title {
+  font-family: 'Archivo', var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.vsite-soon__text {
+  font-size: var(--text-sm);
+}
+
+/* Chamada para contato no fim da página */
+.vt-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.vt-cta__title {
+  margin-top: var(--space-2);
+  font-family: 'Archivo', var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.vt-cta__text {
+  margin-top: var(--space-2);
+  color: var(--muted);
+}
+
+.vt-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--ink);
   transition: translate 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
 
-.vsite-card:hover {
-  translate: -3px -3px;
-  box-shadow: 9px 9px 0 #15162e;
+.vt-cta__btn:hover {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Cartão de site: uma janelinha de navegador nas cores do próprio site, com prévia da capa */
+.vsite-card {
+  display: grid;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  text-align: left;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: translate 0.3s var(--ease-out), rotate 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.vsite-card:hover,
+.vsite-card:focus-visible {
+  translate: -4px -6px;
+  rotate: -0.6deg;
+  box-shadow: 12px 14px 0 var(--ink);
 }
 
 .vsite-card__bar {
   display: flex;
+  align-items: center;
   gap: 6px;
-  width: calc(100% + 44px);
-  margin: 0 -22px 12px;
-  padding: 10px 14px;
+  padding: 9px 12px;
   border-bottom: 2px solid #15162e;
   background: var(--c-accent);
 }
 
 .vsite-card__bar i {
+  flex: none;
   width: 10px;
   height: 10px;
   border: 1.5px solid #15162e;
@@ -95,19 +160,149 @@
   background: #fff;
 }
 
+.vsite-card__url {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8px;
+  padding: 2px 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #15162e;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Capa do site em miniatura: tudo em cqw, para escalar com o cartão */
+.vsite-card__cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  container-type: inline-size;
+  border-bottom: 2px solid #15162e;
+  color: #fff;
+  isolation: isolate;
+}
+
+.vsite-card__cover::before,
+.vsite-card__cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.vsite-card__cover::before {
+  background: #2a1a10 var(--cover) center / cover;
+  transition: scale 0.6s var(--ease-out);
+}
+
+/* Mesmo escurecido da capa de verdade */
+.vsite-card__cover::after {
+  background:
+    linear-gradient(to top, rgba(18, 16, 14, 0.7), transparent 32%),
+    radial-gradient(ellipse at 30% 40%, transparent 30%, rgba(20, 18, 16, 0.35));
+}
+
+.vsite-card:hover .vsite-card__cover::before,
+.vsite-card:focus-visible .vsite-card__cover::before {
+  scale: 1.08;
+}
+
+.vsite-card__cover-title {
+  position: absolute;
+  top: 50%;
+  left: 6cqw;
+  display: grid;
+  translate: 0 -55%;
+  font-family: var(--cover-font);
+  font-size: 15cqw;
+  line-height: 0.8;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 0 4cqw rgba(0, 0, 0, 0.45);
+  transition: scale 0.5s var(--ease-out);
+  transform-origin: left center;
+}
+
+.vsite-card__cover-title span:last-child {
+  padding-left: 14cqw;
+  color: var(--c-accent);
+  text-shadow: 0 0 1px #fff, 0 0 3cqw rgba(255, 255, 255, 0.6);
+}
+
+.vsite-card:hover .vsite-card__cover-title,
+.vsite-card:focus-visible .vsite-card__cover-title {
+  scale: 1.05;
+}
+
+.vsite-card__cover-kicker,
+.vsite-card__cover-list,
+.vsite-card__cover-line {
+  position: absolute;
+  font-weight: 800;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.vsite-card__cover-kicker {
+  top: 30%;
+  right: 6cqw;
+  font-size: 2.8cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vsite-card__cover-list {
+  left: 5cqw;
+  bottom: 4cqw;
+  font-size: 2.2cqw;
+  font-weight: 600;
+}
+
+.vsite-card__cover-line {
+  right: 6cqw;
+  bottom: 4cqw;
+  font-size: 2.6cqw;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.vsite-card__badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border: 2px solid #15162e;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vsite-card__body {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 16px 22px 22px;
+}
+
 .vsite-card__kind {
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.7;
+  color: var(--c-accent);
 }
 
 .vsite-card__name {
   font-family: 'Archivo', var(--font-display);
   font-stretch: 125%;
   font-weight: 900;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -118,12 +313,55 @@
   opacity: 0.85;
 }
 
+/* Chamada cheia, na cor do site */
 .vsite-card__go {
-  margin-top: 8px;
-  padding: 4px 12px;
-  border: 1.5px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 18px;
+  border: 2px solid #15162e;
   border-radius: 999px;
-  font-size: var(--text-xs);
-  font-weight: 700;
+  background: var(--c-accent);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  box-shadow: 3px 3px 0 #15162e;
+}
+
+.vsite-card__go span {
+  transition: translate 0.3s var(--ease-out);
+}
+
+.vsite-card:hover .vsite-card__go span,
+.vsite-card:focus-visible .vsite-card__go span {
+  translate: 5px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Selo "Novo" pulsando e cartão flutuando de leve para chamar o clique */
+  .vsite-card__badge {
+    animation: vsite-pulse 1.8s ease-in-out infinite;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vsite-card,
+  .vsite-card *,
+  .vsite-card__cover::before {
+    transition: none;
+  }
+}
+
+@keyframes vsite-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.12;
+  }
 }
