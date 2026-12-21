@@ -1,0 +1,29 @@
+.vsite__loading {
+  min-height: 100svh;
+}
+
+/* Volta para a Vitrine: fica no canto, por cima de qualquer site */
+.vsite__back {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #15162e;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  transition: translate 0.2s ease;
+}
+
+.vsite__back:hover {
+  translate: 0 -2px;
+}

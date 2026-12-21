@@ -1,0 +1,669 @@
+/* La Vie Vintage: fontes da referência (manuscrita elegante + grotesca) */
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Inter+Tight:wght@400;500;600;700;800&display=swap');
+
+.lvv {
+  --lvv-bg: #f3efea;
+  --lvv-paper: #fbf8f5;
+  --lvv-ink: #161616;
+  --lvv-soft: #4a4746;
+  --lvv-pink: #f2b8c6;
+  --lvv-pink-deep: #e79aae;
+  --lvv-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --lvv-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  /* Metal escovado das seções do meio */
+  --lvv-metal: linear-gradient(115deg, #8e8c8a 0%, #d6d4d1 22%, #9d9a97 40%, #e8e6e3 58%, #a3a09d 78%, #cfccc8 100%);
+  min-height: 100svh;
+  background: var(--lvv-bg);
+  color: var(--lvv-ink);
+  font-family: var(--lvv-sans);
+  color-scheme: light;
+  overflow-x: clip;
+}
+
+.lvv *,
+.lvv *::before,
+.lvv *::after {
+  box-sizing: border-box;
+}
+
+.lvv h1,
+.lvv h2,
+.lvv h3,
+.lvv p,
+.lvv ul,
+.lvv ol,
+.lvv figure {
+  margin: 0;
+}
+
+.lvv ul,
+.lvv ol {
+  padding: 0;
+  list-style: none;
+}
+
+.lvv a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Menu ---------- */
+.lvv-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px 64px;
+  background: rgba(251, 248, 245, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.lvv-nav__star {
+  position: absolute;
+  left: 20px;
+  width: 30px;
+  fill: var(--lvv-pink);
+}
+
+.lvv-nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lvv-nav a {
+  padding: 4px 16px;
+  border: 1.2px solid var(--lvv-ink);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.lvv-nav a:hover {
+  background: var(--lvv-pink);
+}
+
+/* ---------- Capa ---------- */
+.lvv-hero {
+  position: relative;
+  display: grid;
+  min-height: min(78svh, 640px);
+  padding: clamp(20px, 4vw, 48px);
+  overflow: hidden;
+  color: #f7f3ee;
+  isolation: isolate;
+}
+
+.lvv-hero__fur {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.lvv-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(18, 16, 14, 0.7), transparent 32%),
+    radial-gradient(ellipse at 30% 40%, transparent 30%, rgba(20, 18, 16, 0.35));
+}
+
+.lvv-hero__name {
+  align-self: center;
+  display: grid;
+  font-family: var(--lvv-script);
+  font-weight: 400;
+  font-size: clamp(4.4rem, 14vw, 12rem);
+  line-height: 0.8;
+  color: #f9f1f3;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2), 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+.lvv-hero__name span:last-child {
+  padding-left: clamp(2rem, 16vw, 14rem);
+}
+
+.lvv-hero__kind {
+  position: absolute;
+  top: 34%;
+  right: clamp(20px, 6vw, 80px);
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lvv-hero__list,
+.lvv-hero__line {
+  position: absolute;
+  bottom: clamp(16px, 3vw, 32px);
+  font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+  font-weight: 600;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+.lvv-hero__list {
+  left: clamp(20px, 4vw, 48px);
+}
+
+.lvv-hero__line {
+  right: clamp(20px, 6vw, 80px);
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* ---------- Títulos com traço no meio ---------- */
+.lvv-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.25em;
+  font-size: clamp(2.2rem, 6.4vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lvv-title i {
+  width: 1.5em;
+  height: 0.06em;
+  background: currentColor;
+}
+
+/* ---------- Peças garimpadas (soltas, em alturas diferentes) ---------- */
+.lvv-work {
+  position: relative;
+  padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 64px) clamp(60px, 8vw, 110px);
+  background: var(--lvv-paper);
+  overflow: hidden;
+}
+
+.lvv-work__star {
+  position: absolute;
+  left: 50%;
+  bottom: -18%;
+  width: min(80vw, 760px);
+  translate: -50% 0;
+  fill: var(--lvv-pink);
+}
+
+.lvv-work__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: start;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.lvv-piece--0 {
+  margin-top: 120px;
+}
+
+.lvv-piece--1 {
+  margin-top: 0;
+}
+
+.lvv-piece--2 {
+  margin-top: 60px;
+}
+
+.lvv-piece--3 {
+  margin-top: 140px;
+}
+
+.lvv-piece__meta {
+  display: grid;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.lvv-piece__meta strong {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.lvv-piece__meta a {
+  margin-top: 2px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.lvv-piece__meta a:hover {
+  color: var(--lvv-pink-deep);
+}
+
+.lvv-piece__photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3.4;
+  box-shadow: 0 16px 30px -20px rgba(0, 0, 0, 0.45);
+  transition: translate 0.35s ease, rotate 0.35s ease;
+}
+
+.lvv-piece__photo svg {
+  width: 74%;
+}
+
+.lvv-piece:hover .lvv-piece__photo {
+  translate: 0 -6px;
+  rotate: -1.5deg;
+}
+
+/* ---------- Letras em contas / azulejos ---------- */
+.lvv-beads {
+  display: inline-flex;
+  gap: 0.18em;
+}
+
+.lvv-beads span {
+  display: grid;
+  place-items: center;
+  width: 1.45em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 30%, #e8e6e2 70%, #cfcbc6);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25), inset 0 -2px 3px rgba(0, 0, 0, 0.1);
+  color: var(--lvv-ink);
+  font-size: 0.62em;
+  font-weight: 800;
+  translate: 0 calc(sin(var(--i) * 0.9) * 0.45em);
+  rotate: calc(var(--i) * 7deg - 14deg);
+}
+
+.lvv-beads--tile span {
+  width: 1.6em;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #fff, #e6e4e1);
+  font-weight: 500;
+  letter-spacing: 0;
+  translate: 0 calc(sin(var(--i) * 1.3) * 0.3em);
+  rotate: calc(sin(var(--i) * 2.1) * 9deg);
+}
+
+/* ---------- Sobre ---------- */
+.lvv-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 64px);
+  background: var(--lvv-metal);
+}
+
+.lvv-about__hi {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3em;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.lvv-about__text {
+  display: grid;
+  gap: 14px;
+  max-width: 46ch;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  line-height: 1.5;
+}
+
+.lvv-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.lvv-pills li {
+  padding: 3px 12px;
+  border: 1.2px solid var(--lvv-ink);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.lvv-polaroid {
+  justify-self: center;
+  width: min(100%, 320px);
+  padding: 14px 14px 18px;
+  background: #fff;
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.45);
+  rotate: 4deg;
+}
+
+.lvv-polaroid__img {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: linear-gradient(#e9e2dc, #cfc6bf);
+  filter: grayscale(1) contrast(1.05);
+}
+
+.lvv-polaroid__a,
+.lvv-polaroid__b {
+  position: absolute;
+  width: 70%;
+}
+
+.lvv-polaroid__a {
+  left: 2%;
+  top: 8%;
+}
+
+.lvv-polaroid__b {
+  right: -4%;
+  bottom: 0;
+  width: 56%;
+}
+
+.lvv-polaroid figcaption {
+  margin-top: 10px;
+  font-family: var(--lvv-script);
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+/* ---------- Categorias ---------- */
+.lvv-do {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 64px);
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(160deg, #f6f1f2, #ece4e6);
+}
+
+.lvv-do__title {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lvv-do__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  align-content: center;
+}
+
+.lvv-do h3 {
+  margin-bottom: 6px;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.lvv-do li {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.lvv-do li::before {
+  content: '· ';
+}
+
+/* ---------- Como comprar (azulejos de metal) ---------- */
+.lvv-process {
+  padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 64px);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px) 0 0 / 72px 72px,
+    var(--lvv-metal);
+}
+
+.lvv-process__tiles {
+  display: flex;
+  margin-bottom: clamp(48px, 6vw, 80px);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+
+.lvv-process__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 36px);
+  counter-reset: none;
+}
+
+.lvv-process__steps li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.lvv-process__steps li:nth-child(even) {
+  margin-top: 48px;
+}
+
+.lvv-process__steps strong {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.lvv-process__steps strong span {
+  display: inline-grid;
+  place-items: center;
+  width: 2em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lvv-pink);
+}
+
+/* ---------- Cartaz de contato ---------- */
+.lvv-cta {
+  display: grid;
+  place-items: center;
+  padding: clamp(48px, 7vw, 90px) 20px clamp(60px, 8vw, 110px);
+  background: linear-gradient(90deg, #9a9794, #b9b6b2 50%, #9a9794);
+}
+
+.lvv-flyer {
+  position: relative;
+  width: min(100%, 460px);
+  padding: 44px clamp(22px, 4vw, 40px) 0;
+  background: var(--lvv-pink);
+  box-shadow: 0 30px 40px -24px rgba(0, 0, 0, 0.5);
+}
+
+.lvv-flyer__pin {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #9a9a9a);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.lvv-flyer h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.lvv-flyer p {
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
+.lvv-flyer__go {
+  display: inline-block;
+  margin-top: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Tirinhas para destacar, com o picote */
+.lvv-flyer__tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 32px calc(-1 * clamp(22px, 4vw, 40px)) 0;
+  border-top: 2px dashed rgba(22, 22, 22, 0.35);
+}
+
+.lvv-flyer__tabs li {
+  display: grid;
+  place-items: center;
+  height: 130px;
+  border-left: 2px dashed rgba(22, 22, 22, 0.25);
+  font-size: 0.8rem;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  transform-origin: center;
+}
+
+.lvv-flyer__tabs li:first-child {
+  border-left: 0;
+}
+
+.lvv-flyer__tabs li:nth-child(2) {
+  rotate: 176deg;
+  translate: 2px 6px;
+}
+
+/* ---------- Rodapé ---------- */
+.lvv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px clamp(20px, 5vw, 64px) 72px;
+  background: var(--lvv-paper);
+  font-size: 0.72rem;
+}
+
+.lvv-foot__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.lvv-foot__star {
+  width: 26px;
+  fill: var(--lvv-pink);
+}
+
+.lvv-foot__info {
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .lvv-nav {
+    justify-content: flex-end;
+    padding: 8px 12px 8px 56px;
+  }
+
+  .lvv-nav nav {
+    gap: 6px;
+  }
+
+  .lvv-nav a {
+    padding: 3px 10px;
+    font-size: 0.62rem;
+  }
+
+  .lvv-hero__kind {
+    top: 20px;
+  }
+
+  .lvv-hero {
+    align-content: end;
+  }
+
+  .lvv-hero__name {
+    align-self: auto;
+    margin-bottom: 28px;
+  }
+
+  .lvv-hero__list,
+  .lvv-hero__line {
+    position: static;
+  }
+
+  .lvv-hero__line {
+    margin-top: 8px;
+  }
+
+  .lvv-work__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lvv-piece--0,
+  .lvv-piece--2 {
+    margin-top: 40px;
+  }
+
+  .lvv-piece--1,
+  .lvv-piece--3 {
+    margin-top: 0;
+  }
+
+  .lvv-about {
+    grid-template-columns: 1fr;
+  }
+
+  .lvv-do {
+    grid-template-columns: 1fr;
+  }
+
+  .lvv-do__title {
+    writing-mode: horizontal-tb;
+    rotate: 0deg;
+  }
+
+  .lvv-do__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lvv-process__steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lvv-process__tiles {
+    font-size: 1.7rem;
+  }
+
+  .lvv-foot__info {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lvv-piece__photo {
+    transition: none;
+  }
+}

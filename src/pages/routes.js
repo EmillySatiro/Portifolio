@@ -13,6 +13,7 @@ export const ProjectsPage = lazy(loaders['/projetos'])
 export const DesignerPage = lazy(loaders['/designer'])
 export const AcademicPage = lazy(loaders['/academico'])
 export const VitrinePage = lazy(loaders['/vitrine'])
+export const VitrineSite = lazy(() => import('../vitrine/VitrineSite'))
 
 const started = new Set()
 

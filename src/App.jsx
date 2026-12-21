@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/layout/Footer'
 import PageSkeleton from './components/layout/PageSkeleton'
 import Preloader from './components/layout/Preloader'
@@ -7,7 +7,7 @@ import Topbar from './components/layout/Topbar'
 import { useReveal } from './hooks/useReveal'
 import { useScrollOnNavigate } from './hooks/useScrollOnNavigate'
 import HomePage from './pages/HomePage'
-import { AcademicPage, DesignerPage, ProjectsPage, VitrinePage } from './pages/routes'
+import { AcademicPage, DesignerPage, ProjectsPage, VitrinePage, VitrineSite } from './pages/routes'
 
 // Primeiro a tela de entrada baixa tudo (páginas, fontes e imagens); só então o site aparece,
 // já com tudo em cache: a navegação entre as páginas fica instantânea.
@@ -27,6 +27,8 @@ export default function App() {
 function Site() {
   useScrollOnNavigate()
   useReveal()
+  // Os sites da Vitrine (/vitrine/<slug>) ocupam a tela toda, sem o menu e o rodapé do portfólio
+  const isVitrineSite = useLocation().pathname.startsWith('/vitrine/')
 
   return (
     <>
@@ -41,7 +43,7 @@ function Site() {
       >
         Pular para o conteúdo
       </a>
-      <Topbar />
+      {!isVitrineSite && <Topbar />}
       <div id="conteudo" tabIndex={-1}>
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
@@ -50,13 +52,14 @@ function Site() {
             <Route path="/designer" element={<DesignerPage />} />
             <Route path="/academico" element={<AcademicPage />} />
             <Route path="/vitrine" element={<VitrinePage />} />
+            <Route path="/vitrine/:slug" element={<VitrineSite />} />
             <Route path="/pesquisa" element={<Navigate to="/academico" replace />} />
             <Route path="/programacao" element={<Navigate to="/projetos" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </div>
-      <Footer />
+      {!isVitrineSite && <Footer />}
     </>
   )
 }
