@@ -3,9 +3,11 @@
 ## Economia de tokens
 - Faça o trabalho direto, sem subagentes, quando for pequeno (menos de ~10 chamadas de ferramenta) ou depender do contexto da conversa.
 - Delegue só buscas amplas ou leituras grandes cujo resultado bruto não precisa ser visto:
-  - busca/leitura de arquivos → agente `Explore` com `model: haiku`;
+  - busca/leitura de arquivos → agente `explorador` (Haiku, só leitura; `.claude/agents/explorador.md`);
   - páginas web → `web-fetch`;
-  - código em vários arquivos → `model: sonnet`.
+  - código em vários arquivos → agente `implementador` (Sonnet; `.claude/agents/implementador.md`).
+- Os agentes já têm modelo, ferramentas e formato de retorno fixos no próprio arquivo: não repita essas regras no brief.
+- A verificação final de algo importante fica com o agente principal.
 - Brief curto ao subagente: objetivo, caminhos de arquivo (não conteúdo), limites, formato e tamanho máximo do retorno (até ~300 palavras).
 - Não releia arquivos recém-editados; use Grep e leitura por trecho; filtre saídas com `tail`/`grep`.
 
