@@ -268,6 +268,42 @@
   text-align: right;
 }
 
+/* Capa "wordmark" (Athlon): nome gigante embaixo à esquerda, textos pequenos em volta */
+.vsite-card__cover--wordmark .vsite-card__cover-title {
+  top: auto;
+  bottom: 1cqw;
+  left: 4cqw;
+  translate: none;
+  font-size: 24cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  text-shadow: none;
+}
+
+.vsite-card__cover--wordmark .vsite-card__cover-title span {
+  padding: 0;
+  color: #fff;
+  text-shadow: none;
+}
+
+.vsite-card__cover--wordmark .vsite-card__cover-list {
+  top: 5cqw;
+  bottom: auto;
+}
+
+.vsite-card__cover--wordmark .vsite-card__cover-line {
+  right: 4cqw;
+  bottom: 6cqw;
+  max-width: 24cqw;
+  font-weight: 600;
+  text-align: left;
+}
+
+.vsite-card__cover--wordmark .vsite-card__cover-line br {
+  display: none;
+}
+
 .vsite-card__badge {
   position: absolute;
   top: 10px;

@@ -17,8 +17,26 @@ export const sites = [
       font: "'Pinyon Script', cursive",
       fontHref: 'https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap',
     },
-    isNew: true,
     load: () => import('./la-vie-vintage/LaVieVintage'),
+  },
+  {
+    slug: 'athlon',
+    name: 'Athlon',
+    kind: 'Clube de esportes',
+    summary: 'Site de um clube exclusivo, com modalidades, espaços, agenda de treinos e pedido de visita.',
+    colors: { bg: '#e5e4e2', accent: '#536878', ink: '#0a0a0a' },
+    // "wordmark": capa com o nome gigante embaixo, em vez do título em duas linhas
+    cover: {
+      layout: 'wordmark',
+      image: '/images/vitrine/athlon/capa.webp',
+      title: ['Athlon'],
+      list: 'Corrida · Beach tennis · Tênis · Padel',
+      line: ['Clube de esportes para poucos', 'sócios e muito treino'],
+      font: "'Inter Tight', sans-serif",
+      fontHref: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&display=swap',
+    },
+    isNew: true,
+    load: () => import('./athlon/Athlon'),
   },
 ]
 

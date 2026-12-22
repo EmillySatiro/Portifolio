@@ -1,0 +1,1034 @@
+/* Athlon: paleta Obsidian Chrome (Onyx, Blue Slate, Alabaster Grey), grotesca apertada + serifada itálica */
+.ath {
+  --onyx: #0a0a0a;
+  --slate: #536878;
+  --ala: #e5e4e2;
+  --mist: #a9b6c0; /* Blue Slate clareado, para texto sobre Onyx */
+  --pad: clamp(18px, 2.4vw, 40px);
+  --gap: clamp(72px, 10vw, 150px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--ala);
+  color: var(--onyx);
+  color-scheme: light;
+  font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-x: clip;
+}
+
+.ath *,
+.ath *::before,
+.ath *::after {
+  box-sizing: border-box;
+}
+
+:where(.ath) :where(h1, h2, p, ul, dl, dd, figure, fieldset) {
+  margin: 0;
+  padding: 0;
+}
+
+.ath ul {
+  list-style: none;
+}
+
+.ath h2 {
+  font-size: clamp(2.1rem, 4.3vw, 4rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.ath em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.02em;
+}
+
+.ath button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ath :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.ath-wrap {
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.ath-mark {
+  display: block;
+  width: 28px;
+}
+
+.ath-arrow {
+  flex: none;
+  width: 1em;
+  transition: translate 0.3s var(--ease);
+}
+
+.ath :is(a, button):hover .ath-arrow {
+  translate: 4px 0;
+}
+
+.ath-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.ath-label::before {
+  content: '';
+  width: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--slate);
+}
+
+/* Cartão branco com número, usado na capa e no método */
+.ath-card {
+  display: grid;
+  width: 216px;
+  padding: 16px;
+  background: #fff;
+  color: var(--onyx);
+}
+
+.ath-card .ath-mark {
+  justify-self: end;
+  width: 22px;
+}
+
+.ath-card p {
+  margin-top: 18px;
+  line-height: 1.15;
+}
+
+.ath-card small {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+.ath-card strong {
+  margin-top: 14px;
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Capa ---------- */
+.ath-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: min(100svh, 1000px);
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--onyx);
+  color: #fff;
+}
+
+.ath-hero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 43% 50%;
+}
+
+.ath-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(10, 10, 10, 0.5), transparent 22%, transparent 40%, rgba(10, 10, 10, 0.82));
+}
+
+.ath-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 18px var(--pad);
+  font-size: 0.95rem;
+}
+
+.ath-nav nav {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 36px);
+}
+
+.ath-nav a {
+  padding-block: 10px;
+}
+
+.ath-nav__logo {
+  justify-self: start;
+}
+
+.ath-nav__cta {
+  justify-self: end;
+}
+
+.ath :is(.ath-nav nav a, .ath-nav__cta, .ath-foot nav a) {
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+
+.ath :is(.ath-nav nav a, .ath-nav__cta, .ath-foot nav a):hover {
+  background-size: 100% 1px;
+}
+
+.ath-hero__mark {
+  position: absolute;
+  top: 84px;
+  right: var(--pad);
+  width: clamp(72px, 10vw, 168px);
+}
+
+.ath-hero__base {
+  align-self: end;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, 2vw, 32px);
+  padding: 0 var(--pad) 76px; /* espaço para o botão fixo "← Vitrine" */
+}
+
+.ath-hero h1 {
+  display: flex;
+  margin: 0 0 -0.11em -0.04em;
+  font-size: clamp(6rem, 21vw, 22rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.ath-hero__note {
+  max-width: 19ch;
+  line-height: 1.25;
+}
+
+.ath-hero__card {
+  flex: none;
+  margin-left: auto;
+}
+
+/* ---------- O clube ---------- */
+.ath-about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px var(--pad);
+  align-items: end;
+  padding-block: var(--gap);
+}
+
+.ath-about h2 span {
+  display: block;
+  color: var(--slate);
+}
+
+.ath-about__text {
+  max-width: 34ch;
+  margin: 18px 0 28px;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.ath-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---------- Modalidades ---------- */
+.ath-sports {
+  padding-bottom: var(--gap);
+}
+
+.ath-sports__head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px var(--pad);
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.ath-sports__head p {
+  max-width: 46ch;
+  min-height: 2.8em;
+}
+
+.ath-sports__strip {
+  display: flex;
+  gap: 6px;
+  height: clamp(320px, 38vw, 580px);
+}
+
+.ath-sports__strip button {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--slate);
+  color: #fff;
+  text-align: left;
+  transition: flex-grow 0.8s var(--ease);
+}
+
+.ath-sports__strip button[aria-pressed='true'] {
+  flex-grow: 3.2;
+}
+
+.ath-sports__strip button:focus-visible {
+  outline-offset: -6px;
+}
+
+.ath-sports__strip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ath-sports__strip button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, rgba(10, 10, 10, 0.78));
+}
+
+.ath-sports__strip span {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  bottom: 14px;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+/* ---------- Espaços ---------- */
+.ath-spaces {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--onyx);
+  color: #fff;
+}
+
+.ath-spaces > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.08;
+  transition: opacity 0.7s ease, scale 1.6s var(--ease);
+}
+
+.ath-spaces > img[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+
+.ath-spaces::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.4) 50%, rgba(10, 10, 10, 0.72));
+}
+
+.ath-spaces__in {
+  display: grid;
+  grid-template: auto 1fr / 1fr auto;
+  gap: 32px;
+  min-height: min(92svh, 860px);
+  padding-block: clamp(32px, 4vw, 64px);
+}
+
+.ath-spaces__in h2 {
+  grid-column: 1 / -1;
+}
+
+.ath-spaces__in p {
+  align-self: end;
+  max-width: 36ch;
+  font-size: 1.1rem;
+}
+
+.ath-spaces__in ul {
+  align-self: end;
+}
+
+.ath-spaces__in button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  font-size: clamp(1.5rem, 2.7vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  opacity: 0.68;
+  transition: opacity 0.3s ease;
+}
+
+.ath-spaces__in button .ath-arrow {
+  width: 0.7em;
+  opacity: 0;
+}
+
+.ath-spaces__in button[aria-pressed='true'],
+.ath-spaces__in button[aria-pressed='true'] .ath-arrow {
+  opacity: 1;
+}
+
+/* ---------- Método ---------- */
+.ath-method {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 88px);
+  padding-block: var(--gap);
+}
+
+.ath-method__photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.08;
+}
+
+.ath-method__photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.ath-method__photo .ath-card {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+}
+
+.ath-method__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.ath-method__text > p {
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.35;
+}
+
+/* Lista do plano: nome de um lado, explicação do outro; encosta na base da foto */
+.ath-method__list {
+  width: 100%;
+  margin-top: auto;
+}
+
+.ath-method__list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4px 20px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid rgba(10, 10, 10, 0.18);
+}
+
+.ath-method__list > div:last-child {
+  padding-bottom: 0;
+}
+
+.ath-method__list dt {
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ath-method__list dd {
+  color: #41525f;
+}
+
+/* ---------- Agenda ---------- */
+.ath-agenda {
+  background: var(--onyx);
+  color: #fff;
+}
+
+.ath-agenda__in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px clamp(28px, 5vw, 88px);
+  padding-block: var(--gap) clamp(56px, 7vw, 100px);
+}
+
+.ath-agenda h2 {
+  max-width: 12ch;
+}
+
+.ath-agenda__now {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: clamp(32px, 5vw, 72px);
+}
+
+.ath-agenda__now svg {
+  width: clamp(140px, 17vw, 260px);
+  fill: none;
+  stroke: var(--mist);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ath-agenda__now dl {
+  display: grid;
+  gap: 16px;
+}
+
+.ath-agenda__now dt {
+  font-size: 0.88rem;
+  color: var(--mist);
+}
+
+.ath-agenda__now dd {
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ath-agenda__list button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: clamp(18px, 2vw, 28px) 0;
+  border: 0;
+  border-bottom: 1px solid rgba(229, 228, 226, 0.2);
+  background: none;
+  color: var(--mist);
+  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  letter-spacing: -0.03em;
+  text-align: left;
+  transition: color 0.3s ease, padding-left 0.5s var(--ease);
+}
+
+.ath-agenda__list button[aria-pressed='true'] {
+  padding-left: 16px;
+  color: #fff;
+}
+
+.ath-agenda__list time {
+  flex: none;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+/* ---------- Convívio: o degradê da paleta, do Onyx ao Alabaster ---------- */
+.ath-social {
+  padding-block: var(--gap);
+  background:
+    radial-gradient(60% 46% at 58% 42%, rgba(83, 104, 120, 0.95), transparent),
+    linear-gradient(#0a0a0a, #1d2429 24%, #63747f 50%, #b9c0c4 74%, #e5e4e2 94%);
+  color: #fff;
+  text-align: center;
+}
+
+.ath-social h2 {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+
+.ath-social__lead {
+  margin-top: 16px;
+  font-size: 1.1rem;
+}
+
+.ath-social__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: clamp(40px, 5vw, 72px);
+  text-align: left;
+}
+
+.ath-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(400px, 38vw, 560px);
+  padding: 24px;
+  overflow: hidden;
+}
+
+.ath-tile--type {
+  justify-content: space-between;
+  background: #fff;
+  color: var(--onyx);
+}
+
+.ath-tile--type p {
+  font-size: clamp(2.6rem, 4.6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.ath-tile--type p img {
+  display: inline-block;
+  width: 1.5em;
+  height: 0.76em;
+  margin-inline: 0.06em;
+  border-radius: 99px;
+  object-fit: cover;
+  vertical-align: -0.04em;
+}
+
+.ath-tile--type p span {
+  display: block;
+  color: var(--slate);
+}
+
+.ath-tile--photo {
+  justify-content: flex-end;
+}
+
+.ath-tile--photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 60%;
+}
+
+.ath-tile--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, rgba(10, 10, 10, 0.85));
+}
+
+.ath-tile--photo p {
+  position: relative;
+  z-index: 1;
+  max-width: 16ch;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.ath-tile--dark {
+  background: var(--onyx);
+}
+
+.ath-tile--dark p {
+  margin-top: auto;
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.ath-tile--dark small {
+  margin: 14px 0 24px;
+  font-size: 0.95rem;
+  color: var(--mist);
+}
+
+.ath-tile--dark a,
+.ath-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--slate);
+  color: #fff;
+  transition: background-color 0.3s ease;
+}
+
+.ath-tile--dark a:hover {
+  background: #41525f;
+}
+
+/* ---------- Visita ---------- */
+.ath-visit {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px var(--pad);
+  padding-block: clamp(32px, 4vw, 64px) var(--gap);
+}
+
+.ath-visit h2 {
+  max-width: 8ch;
+  font-size: clamp(2.8rem, 6.4vw, 6.4rem);
+  line-height: 0.96;
+}
+
+.ath-visit form {
+  display: grid;
+  justify-items: start;
+  gap: 28px;
+}
+
+.ath-visit fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+}
+
+.ath-visit legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.ath-visit label {
+  position: relative;
+  cursor: pointer;
+}
+
+.ath-visit input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ath-visit label span {
+  display: block;
+  padding: 11px 20px;
+  border: 1px solid var(--slate);
+  border-radius: 99px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ath-visit label:hover span {
+  background: #fff;
+}
+
+.ath-visit input:checked + span {
+  border-color: var(--onyx);
+  background: var(--onyx);
+  color: #fff;
+}
+
+.ath-visit input:focus-visible + span {
+  outline: 2px solid var(--onyx);
+  outline-offset: 3px;
+}
+
+.ath-visit__sum {
+  font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--slate);
+}
+
+.ath-visit__sum strong {
+  font-weight: 500;
+  color: var(--onyx);
+}
+
+.ath .ath-btn {
+  background: var(--onyx);
+  color: #fff;
+}
+
+.ath .ath-btn:hover {
+  background: var(--slate);
+}
+
+.ath-visit__ok {
+  max-width: 46ch;
+  min-height: 2.8em;
+}
+
+/* ---------- Rodapé ---------- */
+.ath-foot {
+  padding-bottom: 76px;
+}
+
+.ath-foot__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px var(--pad);
+  padding-top: 28px;
+  border-top: 1px solid rgba(10, 10, 10, 0.18);
+}
+
+.ath-foot__cols nav {
+  display: grid;
+  justify-items: start;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.ath-foot__cols nav a {
+  padding-block: 5px;
+}
+
+.ath-foot__cols > p:last-child {
+  justify-self: end;
+}
+
+/* O "o" do nome é a pista do clube */
+.ath-foot__word {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-top: clamp(40px, 6vw, 90px);
+  font-size: min(33vw, 33rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ath .ath-foot__word .ath-mark {
+  width: 0.56em;
+  margin: 0 0.03em 0 0.05em;
+  translate: 0 0.012em;
+  color: var(--slate);
+}
+
+.ath-foot__legal {
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 860px) {
+  .ath :is(.ath-about, .ath-sports__head, .ath-method, .ath-agenda__in, .ath-visit) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ath-social__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ath-tile {
+    min-height: 340px;
+  }
+
+  .ath-hero__base {
+    flex-wrap: wrap;
+  }
+
+  .ath-hero h1 {
+    width: 100%;
+    font-size: 34vw;
+  }
+
+  .ath-hero__note {
+    flex: 1;
+  }
+
+  .ath-sports__strip {
+    height: 400px;
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+
+  .ath-sports__strip button,
+  .ath-sports__strip button[aria-pressed='true'] {
+    flex: 0 0 min(68vw, 300px);
+    scroll-snap-align: start;
+  }
+
+  .ath-spaces__in {
+    grid-template: auto 1fr auto / minmax(0, 1fr);
+    min-height: 620px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ath-nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ath-nav nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  .ath-hero__mark {
+    top: 128px;
+  }
+
+  .ath-hero__card {
+    width: 176px;
+  }
+
+  .ath-method__list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ath-foot__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ath-foot__cols > p:last-child {
+    justify-self: start;
+  }
+}
+
+/* ---------- Movimento (só para quem não pediu menos) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ath-hero__img {
+    animation: ath-settle 2.4s var(--ease) both;
+  }
+
+  .ath-hero h1 span {
+    animation: ath-rise 1.1s var(--ease) calc(0.15s + var(--i) * 0.06s) both;
+  }
+
+  .ath-hero__card,
+  .ath-hero__note {
+    animation: ath-fade 0.9s ease 0.8s both;
+  }
+
+  /* As duas voltas da pista se desenham uma depois da outra */
+  .ath-hero__mark rect {
+    stroke-dasharray: 170;
+    animation: ath-lap 1.8s var(--ease) 0.4s both;
+  }
+
+  .ath-hero__mark rect + rect {
+    animation-delay: 0.8s;
+  }
+
+  .ath-agenda__now path {
+    stroke-dasharray: 1;
+    animation: ath-route 1.4s ease-out both;
+  }
+
+  /* Modalidades sobem em sequência */
+  .ath-sports__strip button {
+    transition: flex-grow 0.8s var(--ease), clip-path 1s var(--ease) calc(var(--i) * 0.08s);
+  }
+
+  .ath-sports:not([data-in]) .ath-sports__strip button {
+    clip-path: inset(100% 0 0);
+  }
+
+  .ath-sports[data-in] .ath-sports__strip button {
+    clip-path: inset(0);
+  }
+
+  /* A foto do método abre de baixo para cima */
+  .ath-method__photo {
+    transition: clip-path 1.2s var(--ease);
+    clip-path: inset(0);
+  }
+
+  .ath-method:not([data-in]) .ath-method__photo {
+    clip-path: inset(100% 0 0);
+  }
+
+  /* Cartões do convívio chegam como numa largada escalonada */
+  .ath-tile {
+    transition: translate 1.1s var(--ease);
+  }
+
+  .ath-social__grid:not([data-in]) .ath-tile {
+    translate: 0 90px;
+  }
+
+  .ath-social__grid:not([data-in]) .ath-tile:nth-child(2) {
+    translate: 0 170px;
+  }
+
+  .ath-social__grid:not([data-in]) .ath-tile:nth-child(3) {
+    translate: 0 250px;
+  }
+
+  /* Nome do rodapé: a pista entra rolando */
+  .ath-foot__word > * {
+    transition: transform 1.3s var(--ease);
+  }
+
+  .ath-foot__word:not([data-in]) span {
+    transform: translateY(100%);
+  }
+
+  .ath-foot__word:not([data-in]) .ath-mark {
+    transform: translateX(120%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ath *,
+  .ath *::before,
+  .ath *::after {
+    transition: none !important;
+  }
+}
+
+@keyframes ath-settle {
+  from {
+    scale: 1.14;
+  }
+}
+
+@keyframes ath-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+@keyframes ath-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ath-lap {
+  from {
+    stroke-dashoffset: 170;
+  }
+}
+
+@keyframes ath-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

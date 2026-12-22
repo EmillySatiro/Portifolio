@@ -41,15 +41,16 @@ export default function VitrinePage() {
                 {/* Prévia: a capa do próprio site, em miniatura */}
                 {site.cover && (
                   <span
-                    className="vsite-card__cover"
+                    className={`vsite-card__cover${site.cover.layout ? ` vsite-card__cover--${site.cover.layout}` : ''}`}
                     style={{ '--cover': `url(${site.cover.image})`, '--cover-font': site.cover.font }}
                   >
                     {site.cover.fontHref && <link rel="stylesheet" href={site.cover.fontHref} precedence="default" />}
                     <span className="vsite-card__cover-title">
-                      <span>{site.cover.title[0]}</span>
-                      <span>{site.cover.title[1]}</span>
+                      {site.cover.title.map((part) => (
+                        <span key={part}>{part}</span>
+                      ))}
                     </span>
-                    <span className="vsite-card__cover-kicker">{site.cover.kicker}</span>
+                    {site.cover.kicker && <span className="vsite-card__cover-kicker">{site.cover.kicker}</span>}
                     <span className="vsite-card__cover-list">{site.cover.list}</span>
                     <span className="vsite-card__cover-line">
                       {site.cover.line[0]}
